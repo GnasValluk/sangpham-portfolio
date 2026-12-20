@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu thông tin — Sang Phạm Portfolio</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root{
+    --ink:#111a2b; --ink-2:#1d293c; --muted:#4e6068;
+    --cream:#eaf0eb; --paper:#f8faf6; --sand:#d2e1db;
+    --violet:#8a70ff; --violet-deep:#5a3fd6; --violet-ink:#472fb8; --violet-light:#cbc0ff;
+    --teal:#0a766e; --teal-deep:#075e58; --lime:#d9f05a;
+    --line:rgba(17,26,43,.14); --radius:18px;
+    --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:radial-gradient(rgba(17,26,43,.05) 1px,transparent 1px);background-size:4px 4px}
+  .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:10px 22px;background:rgba(234,240,235,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar__brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em}
+  .topbar__brand .dot{color:var(--violet-deep)}
+  .topbar__brand small{font-family:var(--font);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .topbar__progress{flex:1;min-width:150px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+  .bar{flex:1;height:7px;border-radius:99px;background:rgba(17,26,43,.1);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--violet));transition:width .35s ease}
+  .topbar__actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{appearance:none;border:0;cursor:pointer;border-radius:10px;padding:9px 14px;font:inherit;font-size:13px;font-weight:600;
+    display:inline-flex;align-items:center;gap:7px;transition:transform .15s ease,background .2s ease,color .2s ease;white-space:nowrap}
+  .btn:hover{transform:translateY(-1px)}
+  .btn--primary{background:var(--ink);color:var(--cream)}
+  .btn--primary:hover{background:#000}
+  .btn--violet{background:var(--violet);color:var(--ink)}
+  .btn--ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .btn--ghost:hover{color:var(--ink);border-color:rgba(17,26,43,.3)}
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:26px 22px 90px}
+  .intro{padding:26px 30px 28px;background:var(--paper);border-radius:var(--radius);border:1px solid var(--line);
+    box-shadow:0 20px 40px -34px rgba(17,26,43,.55);margin-bottom:22px;position:relative;overflow:hidden}
+  .intro::after{content:"";position:absolute;right:-40px;top:-70px;width:220px;height:220px;border-radius:50%;
+    background:var(--lime);opacity:.55;filter:blur(2px);pointer-events:none}
+  .intro h1{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 10px;position:relative;z-index:1}
+  .intro h1 em{font-style:italic;color:var(--violet-ink)}
+  .intro p{margin:0 0 8px;color:var(--ink-2);max-width:66ch;position:relative;z-index:1}
+  .intro ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:13.5px;position:relative;z-index:1}
+  .intro li{margin:3px 0}
+  .intro kbd{font-family:inherit;font-size:12px;font-weight:600;background:var(--sand);border-radius:5px;padding:1px 6px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 18px;
+    box-shadow:0 18px 36px -34px rgba(17,26,43,.45);overflow:hidden;scroll-margin-top:90px}
+  .card__head{display:flex;align-items:flex-start;gap:14px;padding:20px 26px 14px}
+  .card__num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+    background:var(--lime);color:var(--ink);font-size:13px;font-weight:700;transform:rotate(-6deg)}
+  .card__head h2{margin:0;font-family:var(--display);font-size:1.28rem;letter-spacing:-.02em;line-height:1.2}
+  .card__head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+  .card__head .done{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-deep);opacity:0;transition:opacity .2s}
+  .card.is-done .card__head .done{opacity:1}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding:4px 26px 26px}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field--wide{grid-column:1/-1}
+  .field label{font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:.01em}
+  .field label .opt{font-weight:400;color:var(--muted)}
+  .field input,.field textarea{width:100%;border:1px solid rgba(17,26,43,.16);background:#fff;border-radius:9px;
+    padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  .field textarea{resize:vertical;min-height:74px;line-height:1.55}
+  .field input::placeholder,.field textarea::placeholder{color:#9aa7a1}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(138,112,255,.22)}
+  .field .hint{font-size:11.5px;color:var(--muted)}
+  .checkrow{display:flex;gap:16px;flex-wrap:wrap;padding:6px 0 2px}
+  .checkrow label{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:var(--ink-2);cursor:pointer}
+  .checkrow input{width:16px;height:16px;accent-color:var(--violet-deep)}
+  .block{border-top:1px dashed rgba(17,26,43,.18);padding:18px 26px 24px}
+  .block:first-of-type{border-top:0}
+  .block h3{margin:0 0 12px;font-family:var(--display);font-size:1.05rem;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+  .block h3 span{font-family:var(--font);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);background:rgba(10,118,110,.1);padding:3px 8px;border-radius:99px}
+  .block .grid{padding:0}
+  .note{padding:0 26px 22px;color:var(--muted);font-size:12.5px}
+  details.project{border-top:1px dashed rgba(17,26,43,.18);padding:0 26px 24px}
+  details.project:first-of-type{border-top:0;padding-top:16px}
+  details.project summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:8px 0 12px;
+    font-family:var(--display);font-size:1.05rem;font-weight:600}
+  details.project summary::-webkit-details-marker{display:none}
+  details.project summary .tag{font-family:var(--font);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--sand);color:var(--ink-2);border-radius:99px;padding:3px 8px}
+  details.project summary .arrow{margin-left:auto;transition:transform .2s;color:var(--muted)}
+  details.project[open] summary .arrow{transform:rotate(90deg)}
+  details.project .grid{padding:0}
+  .imgslot{grid-column:1/-1}
+  .imgslot__drop{position:relative;display:flex;align-items:center;justify-content:center;min-height:120px;
+    border:1.5px dashed rgba(17,26,43,.28);border-radius:12px;background:rgba(210,225,219,.35);
+    cursor:pointer;overflow:hidden;transition:border-color .15s,background .15s}
+  .imgslot__drop:hover,.imgslot__drop.is-over{border-color:var(--violet);background:rgba(138,112,255,.08)}
+  .imgslot__empty{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:16px;pointer-events:none}
+  .imgslot__empty strong{font-size:13.5px}
+  .imgslot__empty span{font-size:11.5px;color:var(--muted)}
+  .imgslot__empty svg{width:26px;height:26px;stroke:var(--violet-ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .imgslot__preview{display:block;width:100%;max-height:260px;object-fit:contain;background:#fff}
+  .imgslot__remove{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;
+    background:rgba(17,26,43,.82);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+  .imgslot__meta{position:absolute;left:8px;bottom:8px;background:rgba(17,26,43,.78);color:#fff;font-size:11px;
+    padding:3px 8px;border-radius:99px;pointer-events:none}
+  .imgslot__drop.is-filled{border-style:solid;background:#fff;cursor:pointer}
+  .imgslot__drop.is-filled:hover{border-color:var(--violet)}
+  .imgslot__drop.is-filled:hover .imgslot__preview{opacity:.92}
+  .finish{background:var(--ink);color:var(--cream);border-radius:var(--radius);padding:26px 30px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .finish h2{margin:0 0 5px;font-family:var(--display);font-size:1.35rem;letter-spacing:-.02em}
+  .finish p{margin:0;color:rgba(234,240,235,.72);font-size:13px;max-width:60ch}
+  .finish .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .finish .btn--primary{background:var(--lime);color:var(--ink)}
+  .finish .btn--primary:hover{background:#e7ff74}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:100;background:var(--ink);color:var(--cream);
+    padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+  #toast.is-on{opacity:1;transform:translate(-50%,0)}
+  .status{font-size:11.5px;color:var(--muted);min-width:120px;text-align:right}
+  @media (max-width:720px){
+    .wrap{padding:18px 14px 70px}
+    .topbar{padding:9px 12px;gap:8px}
+    .topbar__brand{font-size:16px}
+    .topbar__brand small{display:none}
+    .topbar__actions{order:2;flex-basis:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .topbar__actions .btn{padding:8px 2px;font-size:11.5px;border-radius:8px;justify-content:center;min-width:0;overflow:hidden}
+    .topbar__progress{order:3;flex-basis:100%;gap:8px}
+    .bar{height:6px}
+    #progress-text{font-size:11px;white-space:nowrap}
+    .status{display:none}
+    .intro{padding:22px 20px}
+    .card__head{padding:18px 18px 12px}
+    .grid{padding:4px 18px 20px;grid-template-columns:minmax(0,1fr)}
+    .block,details.project{padding-left:18px;padding-right:18px}
+    .note{padding-left:18px;padding-right:18px}
+    .finish{padding:22px 20px}
+  }
+  @media print{
+    .topbar,.finish,.imgslot__remove{display:none}
+    body{background:#fff}
+    .card{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">sang<span class="dot">.</span>form <small>phiếu thông tin portfolio</small></div>
+  <div class="topbar__progress">
+    <div class="bar"><i id="bar"></i></div>
+    <span id="progress-text">0/12 mục</span>
+  </div>
+  <div class="topbar__actions">
+    <span class="status" id="status">Chưa lưu</span>
+    <button class="btn btn--ghost" type="button" id="btn-import">Nhập phiếu</button>
+    <button class="btn btn--ghost" type="button" id="btn-reset">Xoá nháp</button>
+    <button class="btn btn--violet" type="button" id="btn-save">Lưu nháp</button>
+    <button class="btn btn--primary" type="button" id="btn-export">Xuất phiếu ↓</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Điền thông tin thật của <em>bạn</em> — mình lo phần còn lại.</h1>
+    <p>Phiếu này thay cho bản Markdown: bạn có thể <strong>chèn ảnh trực tiếp</strong> (ảnh chân dung, workspace, ảnh từng dự án), mọi thứ được nén tự động và đóng gói vào <strong>một file JSON</strong> để gửi lại cho mình.</p>
+    <ul>
+      <li>Điền được từng phần — chỗ nào chưa có cứ để trống, mình giữ nội dung mẫu hoặc ẩn mục đó.</li>
+      <li>Ảnh: bấm vào ô ảnh, kéo–thả, hoặc <kbd>Ctrl</kbd> + <kbd>V</kbd> để dán ảnh từ clipboard. Bấm vào ảnh đã chèn để đổi ảnh khác.</li>
+      <li>Nội dung tự lưu nháp trong trình duyệt này; ảnh nên <strong>Xuất phiếu</strong> sớm để không mất. Đã có file xuất thì bấm <strong>Nhập phiếu</strong> để nạp lại.</li>
+      <li>Cuối cùng bấm <strong>Xuất phiếu</strong>, chuyển file <code>.json</code> vào thư mục dự án và nhắn mình “đã điền xong”.</li>
+    </ul>
+  </section>
+
+  <div id="form-root"></div>
+
+  <section class="finish">
+    <div>
+      <h2>Sẵn sàng gửi?</h2>
+      <p>Bấm “Xuất phiếu” để tải 1 file JSON chứa toàn bộ câu trả lời + ảnh đã nén. File này chỉ để gửi cho mình, đừng đưa lên GitHub public.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn--primary" type="button" id="btn-export-2">Xuất phiếu (.json) ↓</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const SECTIONS = [
+  {
+    id: 'basic', no: '01', title: 'Thông tin cơ bản', desc: 'Tên, chức danh và cách liên hệ với bạn.',
+    fields: [
+      { k:'fullName', label:'Họ và tên đầy đủ', ph:'VD: Nguyễn Văn Sang' },
+      { k:'displayName', label:'Tên hiển thị trên logo / chữ ký', ph:'VD: Sang Phạm' },
+      { k:'role', label:'Chức danh', ph:'VD: Product Designer & Front-end Developer' },
+      { k:'tagline', label:'Một câu mô tả ngắn về bạn', ph:'VD: Biến ý tưởng rối rắm thành sản phẩm rõ ràng, mượt mà.' },
+      { k:'email', label:'Email', type:'email', ph:'hello@example.com' },
+      { k:'phone', label:'Điện thoại / Zalo', ph:'0912 345 678' },
+      { k:'city', label:'Thành phố đang ở', ph:'TP.HCM' },
+      { k:'workType', label:'Hình thức làm việc', ph:'Hybrid / Remote / On-site' },
+      { k:'status', label:'Trạng thái hiện tại', ph:'Đang mở cơ hội mới' },
+      { k:'website', label:'Website cá nhân (nếu có)', type:'url', ph:'https://sangpham.design' },
+      { k:'birthYear', label:'Năm sinh (chỉ dùng cho CV)', ph:'1996', opt:true }
+    ]
+  },
+  {
+    id: 'social', no: '02', title: 'Mạng xã hội', desc: 'Điền URL đầy đủ. Không dùng mạng nào thì để trống.',
+    fields: [
+      { k:'linkedin', label:'LinkedIn', ph:'https://www.linkedin.com/in/...' },
+      { k:'behance', label:'Behance', ph:'https://www.behance.net/...' },
+      { k:'dribbble', label:'Dribbble', ph:'https://dribbble.com/...' },
+      { k:'github', label:'GitHub', ph:'https://github.com/...' },
+      { k:'facebook', label:'Facebook', ph:'https://facebook.com/...' },
+      { k:'instagram', label:'Instagram', ph:'https://instagram.com/...' },
+      { k:'socialOther', label:'Mạng khác (TikTok, YouTube, X…)', ph:'https://...' }
+    ]
+  },
+  {
+    id: 'images', no: '03', title: 'Hình ảnh cá nhân', desc: 'Bấm vào ô để chọn ảnh, kéo–thả hoặc dán từ clipboard. Ảnh tự nén, không cần đúng kích thước.',
+    images: [
+      { id:'portrait', label:'Ảnh chân dung cho hero', hint:'Ảnh dọc, rõ mặt, nền sạch (khuyến khích 1100×1300)' },
+      { id:'workspace', label:'Ảnh workspace / bản sketch cho About', hint:'Ảnh ngang hoặc dọc về góc làm việc của bạn' }
+    ]
+  },
+  {
+    id: 'about', no: '04', title: 'Giới thiệu bản thân', desc: 'Càng tự nhiên càng tốt — mình sẽ biên tập lại.',
+    fields: [
+      { k:'heroHello', label:'Câu chào ở hero', ph:'VD: Xin chào, tôi là Sang Phạm!', wide:true },
+      { k:'heroLead', label:'Đoạn giới thiệu ngắn dưới tiêu đề lớn (2–3 câu)', type:'textarea', rows:3, wide:true, ph:'Tôi là Product Designer kiêm Front-end Developer...' },
+      { k:'quote', label:'Câu quote lớn ở phần “Về tôi”', type:'textarea', rows:2, wide:true, ph:'VD: Thiết kế tốt không phải là thêm thật nhiều...' },
+      { k:'aboutP1', label:'Đoạn About 1', type:'textarea', rows:3, wide:true, ph:'5 năm qua, tôi đi qua...' },
+      { k:'aboutP2', label:'Đoạn About 2', type:'textarea', rows:2, wide:true, ph:'Tôi không chỉ giao mockup...' },
+      { k:'signoff', label:'Câu ký dưới About', ph:'— Sang Phạm, người vẽ và viết code' },
+      { k:'note', label:'Câu ghi chú trên giấy nhớ', ph:'Nghĩ bằng tay. Vẽ bằng tim.' },
+      { k:'stats', label:'4 số liệu nổi bật', type:'textarea', rows:4, wide:true,
+        hint:'Mỗi dòng: Số | Nhãn | Mô tả — VD: 5+ | Năm kinh nghiệm | Design & Code',
+        ph:'5+ | Năm kinh nghiệm | Design & Code\n32+ | Dự án đã bàn giao | từ ý tưởng đến release\n14+ | Thương hiệu đồng hành | trong & ngoài nước\n4.9/5 | Điểm hài lòng | từ 20+ đối tác' }
+    ]
+  },
+  {
+    id: 'experience', no: '05', title: 'Kinh nghiệm làm việc', desc: 'Điền từ gần nhất đến cũ hơn. Có thể để trống mục 3 nếu chưa cần.',
+    blocks: [
+      { title:'Kinh nghiệm 1', tag:'gần nhất', fields:[
+        { k:'exp1.when', label:'Thời gian', ph:'2023 — nay' },
+        { k:'exp1.title', label:'Chức danh', ph:'Senior Product Designer' },
+        { k:'exp1.company', label:'Công ty / nơi làm việc', ph:'Bloom Studio' },
+        { k:'exp1.mode', label:'Hình thức', ph:'Remote' },
+        { k:'exp1.desc', label:'Mô tả công việc (2–3 câu)', type:'textarea', rows:3, wide:true, ph:'Dẫn dắt thiết kế cho...' },
+        { k:'exp1.win', label:'Thành tích nổi bật (số liệu nếu có)', type:'textarea', rows:2, wide:true, ph:'Xây design system dùng chung cho 4 squad...' }
+      ]},
+      { title:'Kinh nghiệm 2', fields:[
+        { k:'exp2.when', label:'Thời gian', ph:'2021 — 2023' },
+        { k:'exp2.title', label:'Chức danh', ph:'Product Designer' },
+        { k:'exp2.company', label:'Công ty / nơi làm việc', ph:'Fintech Startup' },
+        { k:'exp2.mode', label:'Hình thức', ph:'TP.HCM' },
+        { k:'exp2.desc', label:'Mô tả công việc (2–3 câu)', type:'textarea', rows:3, wide:true, ph:'Phụ trách luồng onboarding...' },
+        { k:'exp2.win', label:'Thành tích nổi bật', type:'textarea', rows:2, wide:true, ph:'Cắt giảm 35% thao tác thừa...' }
+      ]},
+      { title:'Kinh nghiệm 3', fields:[
+        { k:'exp3.when', label:'Thời gian', ph:'2020 — 2021' },
+        { k:'exp3.title', label:'Chức danh', ph:'UI/UX Designer' },
+        { k:'exp3.company', label:'Công ty / nơi làm việc', ph:'Creative Agency' },
+        { k:'exp3.mode', label:'Hình thức', ph:'TP.HCM' },
+        { k:'exp3.desc', label:'Mô tả công việc', type:'textarea', rows:2, wide:true, ph:'Thiết kế website, landing page...' },
+        { k:'exp3.win', label:'Thành tích nổi bật', type:'textarea', rows:2, wide:true, ph:'...' }
+      ]}
+    ],
+    note: 'Nếu có kinh nghiệm thứ 4 hoặc muốn gộp/bỏ mục nào, ghi vào phần “Ghi chú thêm” ở cuối.'
+  },
+  {
+    id: 'skills', no: '06', title: 'Kỹ năng & công cụ', desc: '4 nhóm kỹ năng chính, công cụ thành thạo và ngoại ngữ.',
+    fields: [
+      { k:'skillGroups', label:'4 nhóm kỹ năng', type:'textarea', rows:4, wide:true,
+        hint:'Mỗi dòng: Tên nhóm | Mô tả ngắn — VD: Product Thinking | Đặt đúng câu hỏi trước khi vẽ.',
+        ph:'Product Thinking | Đặt đúng câu hỏi trước khi vẽ\nInterface & Visual | Bố cục, typography, màu sắc, chuyển động\nCode & Prototype | HTML, CSS, JS, React, Framer\nDesign System | Token, component, tài liệu hoá' },
+      { k:'tools', label:'Công cụ thành thạo', type:'textarea', rows:2, wide:true, ph:'Figma, Framer, Illustrator, Photoshop, React, TypeScript, Next.js, Tailwind CSS...' },
+      { k:'languages', label:'Ngoại ngữ', ph:'Tiếng Anh — IELTS 7.0' }
+    ]
+  },
+  {
+    id: 'education', no: '07', title: 'Học vấn & chứng chỉ', desc: 'Mỗi dòng: Thời gian | Bằng cấp / chứng chỉ | Trường hoặc tổ chức.',
+    fields: [
+      { k:'education', label:'Học vấn & chứng chỉ', type:'textarea', rows:3, wide:true,
+        ph:'2016 — 2020 | Cử nhân Thiết kế Đồ họa | Đại học Mỹ thuật TP.HCM\n2021 | Google UX Design Certificate | Coursera\nNgoại ngữ | Tiếng Anh — IELTS 7.0 | Đọc tài liệu & trao đổi công việc' }
+    ]
+  },
+  {
+    id: 'process', no: '08', title: 'Quy trình làm việc', desc: 'Mỗi dòng một bước: Tên bước | Mô tả. Có thể 3–5 bước, không nhất thiết 4.',
+    fields: [
+      { k:'process', label:'Các bước làm việc', type:'textarea', rows:5, wide:true,
+        ph:'Lắng nghe | Hiểu người dùng, mục tiêu và ràng buộc\nXé nhỏ | Chia vấn đề thành phần, thử nhanh nhiều hướng\nGhép lại | Dựng prototype chạy được, test với người dùng\nBàn giao | Tài liệu hoá, đồng hành cùng engineer đến release' }
+    ]
+  },
+  {
+    id: 'projects', no: '09', title: 'Dự án', desc: 'Điền ít nhất 2 dự án là đủ đẹp. Mỗi dự án có ảnh cover và ảnh phụ (có thể bỏ trống).',
+    projects: [1,2,3,4]
+  },
+  {
+    id: 'voices', no: '10', title: 'Lời chứng thực', desc: 'Chưa có thì để trống — mình sẽ ẩn phần Testimonials. Có thể điền 1–3 người.',
+    blocks: [1,2,3].map(n => ({
+      title:'Người ' + n,
+      fields:[
+        { k:'voice'+n+'.name', label:'Tên người nói', ph:'Nguyễn Minh Anh' },
+        { k:'voice'+n+'.title', label:'Chức danh', ph:'Head of Product' },
+        { k:'voice'+n+'.company', label:'Công ty', ph:'Bloom Studio' },
+        { k:'voice'+n+'.initials', label:'Chữ viết tắt avatar (2 chữ)', ph:'MA' },
+        { k:'voice'+n+'.quote', label:'Câu nói (1–2 câu)', type:'textarea', rows:3, wide:true, ph:'Sang là kiểu designer hiếm...' }
+      ]
+    }))
+  },
+  {
+    id: 'seo', no: '11', title: 'SEO & nội dung khác', desc: 'Dùng cho tiêu đề tab, mô tả Google và ảnh share Facebook/Zalo.',
+    fields: [
+      { k:'seoTitle', label:'Tiêu đề tab trình duyệt (title)', wide:true, ph:'Sang Phạm — Product Designer & Front-end Developer' },
+      { k:'seoDesc', label:'Mô tả SEO (150–160 ký tự)', type:'textarea', rows:2, wide:true, ph:'Portfolio của Sang Phạm...' },
+      { k:'ogTitle', label:'Tiêu đề khi share Facebook/Zalo (OG title)', wide:true, ph:'Sang Phạm — Product Designer & Front-end Developer' },
+      { k:'ogDesc', label:'Mô tả khi share (OG description)', type:'textarea', rows:2, wide:true, ph:'Xé vội quy tắc, vẽ mượt trải nghiệm.' },
+      { k:'copyrightYear', label:'Năm copyright ở footer', ph:'2026' },
+      { k:'keep', label:'Điều muốn giữ nguyên ở web hiện tại', type:'textarea', rows:2, wide:true, ph:'Bố cục giấy xé, chữ ký tay, màu violet-teal-lime...' },
+      { k:'change', label:'Điều muốn thay đổi', type:'textarea', rows:2, wide:true, ph:'...' }
+    ]
+  },
+  {
+    id: 'notes', no: '12', title: 'Ghi chú thêm', desc: 'Bất cứ điều gì khác bạn muốn mình biết.',
+    fields: [
+      { k:'notes', label:'Ghi chú', type:'textarea', rows:4, wide:true, ph:'VD: chưa có testimonial, muốn thêm mục blog, muốn CV 2 trang...' },
+      { k:'cvUpdate', label:'Có muốn xuất lại CV PDF theo thông tin mới không?', ph:'Có / Không' },
+      { k:'brandKeep', label:'Giữ logo chữ ký “Sang Phạm.” và bảng màu hiện tại?', ph:'Giữ / Đổi — ghi rõ nếu đổi' }
+    ]
+  }
+];
+
+const KEY = 'sangpham-portfolio-form-v1';
+let state = { fields:{}, images:{} };
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) state = Object.assign({ fields:{}, images:{} }, JSON.parse(raw));
+} catch (e) { /* ignore */ }
+
+const root = document.getElementById('form-root');
+const toastEl = document.getElementById('toast');
+const statusEl = document.getElementById('status');
+const barEl = document.getElementById('bar');
+const progressEl = document.getElementById('progress-text');
+let toastTimer, saveTimer, lastSaved = 0;
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2800);
+}
+
+function setStatus(txt){ statusEl.textContent = txt; }
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (html != null) n.innerHTML = html;
+  return n;
+}
+
+function fieldEl(f){
+  const wrap = el('div', 'field' + (f.wide || f.type === 'textarea' ? ' field--wide' : ''));
+  const id = 'f-' + f.k.replace(/\./g, '-');
+  const label = el('label', null, f.label + (f.opt ? ' <span class="opt">(tuỳ chọn)</span>' : ''));
+  label.setAttribute('for', id);
+  wrap.appendChild(label);
+  let input;
+  if (f.type === 'textarea') {
+    input = el('textarea');
+    input.rows = f.rows || 3;
+  } else {
+    input = el('input');
+    input.type = f.type || 'text';
+  }
+  input.id = id;
+  input.dataset.key = f.k;
+  if (f.ph) input.placeholder = f.ph;
+  wrap.appendChild(input);
+  if (f.hint) wrap.appendChild(el('span', 'hint', f.hint));
+  return wrap;
+}
+
+function blockEl(block){
+  const box = el('div', 'block');
+  const h = el('h3', null, block.title + (block.tag ? ' <span>' + block.tag + '</span>' : ''));
+  box.appendChild(h);
+  const grid = el('div', 'grid');
+  block.fields.forEach(f => grid.appendChild(fieldEl(f)));
+  box.appendChild(grid);
+  return box;
+}
+
+function imageSlotEl(slot){
+  const wrap = el('div', 'imgslot');
+  wrap.dataset.slot = slot.id;
+  const drop = el('div', 'imgslot__drop');
+  drop.tabIndex = 0;
+  drop.setAttribute('role', 'button');
+  drop.setAttribute('aria-label', 'Chọn ' + slot.label);
+  drop.innerHTML = `
+    <input type="file" accept="image/*" hidden>
+    <div class="imgslot__empty">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4 4 3 3-3 4 4"/></svg>
+      <strong>${slot.label}</strong>
+      <span>${slot.hint || 'Bấm, kéo–thả hoặc dán ảnh'}</span>
+    </div>
+    <img class="imgslot__preview" alt="" hidden>
+    <button type="button" class="imgslot__remove" hidden aria-label="Xoá ảnh">×</button>
+    <span class="imgslot__meta" hidden></span>`;
+  wrap.appendChild(drop);
+  const input = drop.querySelector('input[type=file]');
+  const preview = drop.querySelector('.imgslot__preview');
+  const empty = drop.querySelector('.imgslot__empty');
+  const remove = drop.querySelector('.imgslot__remove');
+  const meta = drop.querySelector('.imgslot__meta');
+
+  drop.addEventListener('click', (e) => {
+    if (e.target === input) return;
+    if (e.target.closest('.imgslot__remove')) return;
+    input.click();
+  });
+  drop.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+  });
+  input.addEventListener('change', () => {
+    const file = input.files && input.files[0];
+    if (file) setImage(slot.id, file);
+    input.value = '';
+  });
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, (e) => {
+    e.preventDefault(); e.stopPropagation(); drop.classList.add('is-over');
+  }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, (e) => {
+    e.preventDefault(); e.stopPropagation(); drop.classList.remove('is-over');
+  }));
+  drop.addEventListener('drop', (e) => {
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) setImage(slot.id, file);
+  });
+  drop.addEventListener('paste', (e) => {
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) { setImage(slot.id, file); e.preventDefault(); }
+        break;
+      }
+    }
+  });
+  remove.addEventListener('click', (e) => {
+    e.stopPropagation();
+    delete state.images[slot.id];
+    paintSlot(slot.id);
+    save();
+    updateProgress();
+    toast('Đã xoá ảnh');
+  });
+
+  wrap.__paint = () => paintSlot(slot.id);
+  return wrap;
+}
+
+function paintSlot(id){
+  const wrap = root.querySelector('.imgslot[data-slot="' + id + '"]');
+  if (!wrap) return;
+  const drop = wrap.querySelector('.imgslot__drop');
+  const preview = wrap.querySelector('.imgslot__preview');
+  const empty = wrap.querySelector('.imgslot__empty');
+  const remove = wrap.querySelector('.imgslot__remove');
+  const meta = wrap.querySelector('.imgslot__meta');
+  const img = state.images[id];
+  if (img && img.dataUrl) {
+    drop.classList.add('is-filled');
+    preview.src = img.dataUrl;
+    preview.hidden = false;
+    empty.hidden = true;
+    remove.hidden = false;
+    meta.hidden = false;
+    meta.textContent = img.width + '×' + img.height + ' · ' + Math.round((img.size || 0) / 1024) + ' KB · bấm để đổi';
+  } else {
+    drop.classList.remove('is-filled');
+    preview.removeAttribute('src');
+    preview.hidden = true;
+    empty.hidden = false;
+    remove.hidden = true;
+    meta.hidden = true;
+    meta.textContent = '';
+  }
+}
+
+function compressImage(file, maxDim = 2000, quality = 0.86){
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) { reject(new Error('not-image')); return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.max(1, Math.round(img.naturalWidth * scale));
+        const h = Math.max(1, Math.round(img.naturalHeight * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        canvas.toBlob((blob) => {
+          if (!blob) { reject(new Error('encode-failed')); return; }
+          const reader = new FileReader();
+          reader.onload = () => resolve({
+            name: file.name, mime: blob.type || 'image/webp',
+            width: w, height: h, size: blob.size, dataUrl: reader.result
+          });
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        }, 'image/webp', quality);
+      } catch (err) { URL.revokeObjectURL(url); reject(err); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('load-failed')); };
+    img.src = url;
+  });
+}
+
+async function setImage(id, file){
+  if (!file || !file.type.startsWith('image/')) { toast('File này không phải ảnh'); return; }
+  toast('Đang nén ảnh…');
+  try {
+    const data = await compressImage(file);
+    state.images[id] = data;
+    paintSlot(id);
+    save();
+    updateProgress();
+    toast('Đã thêm ảnh (' + data.width + '×' + data.height + ')');
+  } catch (err) {
+    toast('Không đọc được ảnh này, thử ảnh khác nhé');
+  }
+}
+
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => save(), 700);
+}
+
+function save(manual){
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    lastSaved = Date.now();
+    setStatus((manual ? 'Đã lưu nháp' : 'Đã tự lưu') + ' · ' + new Date(lastSaved).toLocaleTimeString('vi-VN', { hour:'2-digit', minute:'2-digit' }));
+  } catch (err) {
+    setStatus('Không lưu được nháp (ảnh quá lớn) — nhớ xuất phiếu');
+  }
+}
+
+function sectionDone(card){
+  const hasField = [...card.querySelectorAll('[data-key]')].some(n => {
+    if (n.type === 'checkbox') return n.checked;
+    return n.value && n.value.trim() !== '';
+  });
+  const hasImage = [...card.querySelectorAll('.imgslot')].some(n => n.querySelector('.imgslot__drop').classList.contains('is-filled'));
+  return hasField || hasImage;
+}
+
+function updateProgress(){
+  const cards = [...root.querySelectorAll('.card')];
+  let done = 0;
+  cards.forEach(card => {
+    const ok = sectionDone(card);
+    card.classList.toggle('is-done', ok);
+    if (ok) done++;
+  });
+  const pct = cards.length ? Math.round(done / cards.length * 100) : 0;
+  barEl.style.width = pct + '%';
+  progressEl.textContent = done + '/' + cards.length + ' mục';
+}
+
+SECTIONS.forEach(sec => {
+  const card = el('section', 'card');
+  card.id = 'sec-' + sec.id;
+  const head = el('div', 'card__head');
+  head.innerHTML = `<span class="card__num">${sec.no}</span>
+    <div><h2>${sec.title}</h2><p>${sec.desc || ''}</p></div>
+    <span class="done">✓ đã điền</span>`;
+  card.appendChild(head);
+
+  if (sec.fields) {
+    const grid = el('div', 'grid');
+    sec.fields.forEach(f => grid.appendChild(fieldEl(f)));
+    card.appendChild(grid);
+  }
+
+  if (sec.images) {
+    const grid = el('div', 'grid');
+    sec.images.forEach(slot => grid.appendChild(imageSlotEl(slot)));
+    card.appendChild(grid);
+  }
+
+  if (sec.blocks) {
+    sec.blocks.forEach(b => card.appendChild(blockEl(b)));
+  }
+
+  if (sec.projects) {
+    sec.projects.forEach(n => {
+      const d = el('details', 'project');
+      if (n === 1) d.open = true;
+      const s = el('summary');
+      s.innerHTML = `<span class="tag">Dự án ${n}</span><span class="pname">chưa đặt tên</span><span class="arrow">›</span>`;
+      d.appendChild(s);
+      const grid = el('div', 'grid');
+      const fields = [
+        { k:'project'+n+'.name', label:'Tên dự án', ph:'Lụa' },
+        { k:'project'+n+'.tagline', label:'Tagline ngắn', ph:'ví số mềm như lụa' },
+        { k:'project'+n+'.year', label:'Năm', ph:'2025' },
+        { k:'project'+n+'.role', label:'Vai trò của bạn', ph:'Product Designer & Front-end' },
+        { k:'project'+n+'.client', label:'Khách hàng / team', ph:'Fintech Startup' },
+        { k:'project'+n+'.link', label:'Link dự án (nếu có)', ph:'https://...' },
+        { k:'project'+n+'.summary', label:'Mô tả ngắn 1–2 câu (hiện trên thẻ)', type:'textarea', rows:2, wide:true, ph:'Rút onboarding từ 9 xuống 4 bước...' },
+        { k:'project'+n+'.challenge', label:'Thử thách (hiện trong case study)', type:'textarea', rows:2, wide:true, ph:'Người dùng bỏ dở vì...' },
+        { k:'project'+n+'.steps', label:'3 bước thực hiện', type:'textarea', rows:3, wide:true,
+          hint:'Mỗi dòng: Tên bước | Mô tả ngắn',
+          ph:'Nghiên cứu | Phỏng vấn 12 người dùng và phân tích funnel\nThiết kế | Dựng flow mới, prototype và test 3 vòng\nBàn giao | Design system + code front-end cùng team' },
+        { k:'project'+n+'.results', label:'3 kết quả', type:'textarea', rows:3, wide:true,
+          hint:'Mỗi dòng: Số liệu / kết quả | Mô tả ngắn',
+          ph:'+38% | tỉ lệ kích hoạt\n−41% | thời gian onboarding\n120+ | component trong design system' }
+      ];
+      fields.forEach(f => grid.appendChild(fieldEl(f)));
+      const typeWrap = el('div', 'field field--wide');
+      typeWrap.innerHTML = `<label>Loại dự án</label>
+        <div class="checkrow">
+          <label><input type="checkbox" data-key="project${n}.type" value="product"> Sản phẩm số</label>
+          <label><input type="checkbox" data-key="project${n}.type" value="brand"> Thương hiệu</label>
+          <label><input type="checkbox" data-key="project${n}.type" value="web"> Web</label>
+        </div>`;
+      grid.appendChild(typeWrap);
+      grid.appendChild(imageSlotEl({ id:'project'+n+'.cover', label:'Ảnh cover dự án ' + n, hint:'Ảnh ngang 4:3 (khuyến khích 1400×1050)' }));
+      grid.appendChild(imageSlotEl({ id:'project'+n+'.sub', label:'Ảnh phụ dự án ' + n, hint:'Ảnh ngang 10:7 (khuyến khích 1000×700)' }));
+      d.appendChild(grid);
+      card.appendChild(d);
+    });
+  }
+
+  if (sec.note) card.appendChild(el('p', 'note', sec.note));
+  root.appendChild(card);
+});
+
+// restore values
+function paintFields(){
+  root.querySelectorAll('[data-key]').forEach(input => {
+    const key = input.dataset.key;
+    const val = state.fields[key];
+    if (input.type === 'checkbox') {
+      input.checked = Array.isArray(val) ? val.includes(input.value) : val === input.value;
+    } else {
+      input.value = val == null ? '' : val;
+    }
+  });
+}
+
+// update project summary names
+function paintProjectNames(){
+  root.querySelectorAll('details.project').forEach(d => {
+    const input = d.querySelector('[data-key$=".name"]');
+    const label = d.querySelector('.pname');
+    if (input && label) label.textContent = input.value.trim() || 'chưa đặt tên';
+  });
+}
+
+root.addEventListener('input', (e) => {
+  const input = e.target;
+  if (!input.matches('[data-key]')) return;
+  const key = input.dataset.key;
+  if (input.type === 'checkbox') {
+    state.fields[key] = [...root.querySelectorAll('[data-key="' + key + '"]:checked')].map(n => n.value);
+  } else {
+    state.fields[key] = input.value;
+  }
+  if (key.endsWith('.name')) paintProjectNames();
+  scheduleSave();
+  updateProgress();
+});
+
+root.addEventListener('change', (e) => {
+  if (e.target.matches('input[type=checkbox][data-key]')) {
+    const key = e.target.dataset.key;
+    state.fields[key] = [...root.querySelectorAll('[data-key="' + key + '"]:checked')].map(n => n.value);
+    scheduleSave();
+    updateProgress();
+  }
+});
+
+document.getElementById('btn-save').addEventListener('click', () => save(true));
+document.getElementById('btn-reset').addEventListener('click', () => {
+  if (confirm('Xoá toàn bộ nội dung và ảnh đã điền? Không thể hoàn tác.')) {
+    localStorage.removeItem(KEY);
+    location.reload();
+  }
+});
+
+function slugName(){
+  const raw = (state.fields.fullName || 'sang-pham').toString();
+  return raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'sang-pham';
+}
+
+async function exportForm(){
+  if (!state.fields.fullName || !state.fields.email) {
+    if (!confirm('Bạn chưa điền Họ tên hoặc Email. Vẫn xuất phiếu?')) return;
+  }
+  const data = {
+    form: 'sangpham-portfolio-info',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    fields: state.fields,
+    images: state.images
+  };
+  const json = JSON.stringify(data, null, 2);
+  const filename = 'thong-tin-' + slugName() + '-' + new Date().toISOString().slice(0, 10) + '.json';
+
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: filename,
+        types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(json);
+      await writable.close();
+      toast('Đã lưu phiếu: ' + handle.name);
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  const blob = new Blob([json], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Đã tải phiếu về thư mục Downloads');
+}
+
+document.getElementById('btn-export').addEventListener('click', exportForm);
+document.getElementById('btn-export-2').addEventListener('click', exportForm);
+
+function paintAll(){
+  paintFields();
+  Object.keys(state.images || {}).forEach(id => paintSlot(id));
+  paintProjectNames();
+  updateProgress();
+}
+
+// import a previously exported JSON back into the form
+const importInput = el('input');
+importInput.type = 'file';
+importInput.accept = 'application/json,.json';
+importInput.hidden = true;
+document.body.appendChild(importInput);
+document.getElementById('btn-import').addEventListener('click', () => importInput.click());
+importInput.addEventListener('change', async () => {
+  const file = importInput.files && importInput.files[0];
+  importInput.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || data.form !== 'sangpham-portfolio-info') { toast('File này không phải phiếu thông tin'); return; }
+    state.fields = Object.assign({}, state.fields, data.fields || {});
+    state.images = Object.assign({}, state.images, data.images || {});
+    paintAll();
+    save(true);
+    toast('Đã nhập phiếu: ' + file.name);
+  } catch (err) {
+    toast('Không đọc được file JSON này');
+  }
+});
+
+paintAll();
+if (localStorage.getItem(KEY)) setStatus('Đã khôi phục nháp');
+</script>
+</body>
+</html>

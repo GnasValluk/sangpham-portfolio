@@ -7,3 +7,6 @@ Thumbs.db
 
 # Phiếu thông tin cá nhân (chỉ lưu trên máy, không đẩy lên GitHub public)
 THONG-TIN-CA-NHAN.md
+
+# Phiếu đã xuất (chứa thông tin cá nhân + ảnh) — không đẩy lên GitHub public
+thong-tin-*.json

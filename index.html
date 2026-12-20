@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sang Phạm — Product Designer &amp; Front-end Developer</title>
+  <meta name="description" content="Portfolio của Sang Phạm — Product Designer & Front-end Developer. Tôi xé vội quy tắc, vẽ mượt trải nghiệm: sản phẩm số, thương hiệu và giao diện được làm tỉ mỉ từ thiết kế đến code.">
+  <meta name="author" content="Sang Phạm">
+  <meta name="theme-color" content="#eaf0eb">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Sang Phạm — Xé vội quy tắc, vẽ mượt trải nghiệm">
+  <meta property="og:description" content="Product Designer & Front-end Developer. Xem dự án, kinh nghiệm và tải CV của Sang Phạm.">
+  <meta property="og:image" content="./assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/fraunces-normal-100-900-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/be-vietnam-pro-normal-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles-sections.css">
+  <link rel="stylesheet" href="./styles-journey.css">
+  <link rel="stylesheet" href="./styles-contact.css">
+  <link rel="stylesheet" href="./styles-dialog.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Bỏ qua để đến nội dung chính</a>
+
+  <!-- ==== SVG sprite: icon + bộ lọc xé giấy ==== -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="tear-xs" x="-12%" y="-18%" width="124%" height="136%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045 0.07" numOctaves="3" seed="11" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="tear-sm" x="-12%" y="-16%" width="124%" height="132%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.032 0.05" numOctaves="4" seed="5" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="tear-md" x="-12%" y="-14%" width="124%" height="128%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022 0.038" numOctaves="4" seed="8" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="tear-lg" x="-10%" y="-12%" width="120%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016 0.03" numOctaves="4" seed="14" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="tear-xl" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.032" numOctaves="4" seed="21" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="tear-wide" x="-6%" y="-8%" width="112%" height="116%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.013 0.028" numOctaves="4" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+
+      <symbol id="icon-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.05 6.65.9-4.85 4.65 1.2 6.6L12 17.45 6.05 20.6l1.2-6.6L2.4 9.35l6.65-.9z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- ==== HEADER ==== -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Sang Phạm — về đầu trang">
+        <span class="brand__sign" aria-hidden="true">
+          <span class="brand__name">Sang</span>
+          <svg class="brand__swash" viewBox="0 0 132 18" preserveAspectRatio="none">
+            <path pathLength="1" d="M4 10c20-8 43 8 67 1 18-5 37 5 57-4"/>
+            <path pathLength="1" d="M96 15c9-1 17-3 25-7"/>
+          </svg>
+        </span>
+        <span class="brand__surname" aria-hidden="true">Phạm<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <ul class="nav__list" role="list">
+          <li><a class="nav__link" href="#ve-toi" data-nav-link>Về tôi</a></li>
+          <li><a class="nav__link" href="#du-an" data-nav-link>Dự án</a></li>
+          <li><a class="nav__link" href="#kinh-nghiem" data-nav-link>Kinh nghiệm</a></li>
+          <li><a class="nav__link" href="#quy-trinh" data-nav-link>Quy trình</a></li>
+          <li><a class="nav__link" href="#lien-he" data-nav-link>Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--ink btn--sm header__cv" href="./assets/Sang-Pham-CV.pdf" download>
+          <span>Tải CV</span>
+          <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Mở menu">
+          <span class="nav-toggle__label">Menu</span>
+          <span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==== MOBILE MENU ==== -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__deco" aria-hidden="true">
+      <span class="mobile-menu__lime torn torn--lime torn--xl"></span>
+      <span class="mobile-menu__sign">
+        <span>Sang</span>
+        <svg viewBox="0 0 132 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10c20-8 43 8 67 1 18-5 37 5 57-4"/><path d="M96 15c9-1 17-3 25-7"/></svg>
+      </span>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Điều hướng di động">
+      <ul role="list">
+        <li><a class="mobile-menu__link" href="#ve-toi"><span>01</span>Về tôi</a></li>
+        <li><a class="mobile-menu__link" href="#du-an"><span>02</span>Dự án</a></li>
+        <li><a class="mobile-menu__link" href="#kinh-nghiem"><span>03</span>Kinh nghiệm</a></li>
+        <li><a class="mobile-menu__link" href="#quy-trinh"><span>04</span>Quy trình</a></li>
+        <li><a class="mobile-menu__link" href="#danh-gia"><span>05</span>Người đồng hành</a></li>
+        <li><a class="mobile-menu__link" href="#lien-he"><span>06</span>Liên hệ</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="mobile-menu__mail" href="mailto:hello@sangpham.design">hello@sangpham.design</a>
+      <a class="btn btn--ink" href="./assets/Sang-Pham-CV.pdf" download><span>Tải CV (PDF)</span><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a>
+      <p class="script">Hẹn gặp bạn trong hộp thư!</p>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ==== HERO ==== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__blob hero__blob--lime torn torn--lime torn--xl" data-parallax="0.06"></span>
+        <span class="hero__blob hero__blob--teal torn torn--teal torn--lg" data-parallax="-0.04"></span>
+        <span class="hero__dots" data-parallax="0.03"></span>
+        <span class="hero__confetti hero__confetti--1 torn torn--violet torn--xs"></span>
+        <span class="hero__confetti hero__confetti--2 torn torn--lime torn--xs"></span>
+        <svg class="hero__spark" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M9 67c13-9 21-31 33-47 8-11 19-13 22-3 3 11-8 24-20 28-12 4-21 1-19-6 2-6 11-7 19 0 8 8 12 19 27 16"/>
+        </svg>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__hello hero-anim" style="--d:.08s">
+            <span class="hero__tag torn torn--lime torn--sm" style="--rot:-2deg">Portfolio 2026</span>
+            <span class="hero__hello-text script">Xin chào, tôi là Sang Phạm!</span>
+          </p>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line hero-anim" style="--d:.18s">Xé vội quy tắc,</span>
+            <span class="hero__line hero-anim" style="--d:.3s">vẽ
+              <em class="hero__em">mượt
+                <svg class="hero__underline" viewBox="0 0 260 28" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="draw" pathLength="1" d="M5 19C62 5 136 24 190 12c26-6 48-4 65 2"/>
+                  <path class="draw" pathLength="1" d="M22 25c66-8 138 3 214-7" style="--draw-delay:.25s"/>
+                </svg>
+              </em>
+            </span>
+            <span class="hero__line hero-anim" style="--d:.42s"><span class="hl">trải nghiệm.</span></span>
+          </h1>
+
+          <p class="hero__lead hero-anim" style="--d:.56s">
+            Tôi là <strong>Product Designer</strong> kiêm <strong>Front-end Developer</strong> — biến những ý tưởng rối rắm thành sản phẩm rõ ràng, mượt mà và khiến người dùng muốn quay lại.
+          </p>
+
+          <div class="hero__actions hero-anim" style="--d:.66s">
+            <a class="btn btn--ink btn--lg" href="#du-an">
+              <span>Xem dự án của tôi</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-ur"/></svg>
+            </a>
+            <a class="btn-text" href="./assets/Sang-Pham-CV.pdf" download>
+              <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
+              <span>Tải CV (PDF)</span>
+            </a>
+          </div>
+
+          <div class="hero__meta hero-anim" style="--d:.78s">
+            <span class="status"><i class="status__dot" aria-hidden="true"></i>Đang mở cơ hội mới</span>
+            <span class="hero__meta-sep" aria-hidden="true"></span>
+            <span>TP.HCM · Hybrid / Remote</span>
+          </div>
+        </div>
+
+        <div class="hero__art hero-anim" style="--d:.34s">
+          <div class="hero-art" data-tilt>
+            <span class="hero-art__lime torn torn--lime torn--lg" data-parallax="-0.035" aria-hidden="true"></span>
+            <span class="hero-art__teal torn torn--teal torn--lg" data-parallax="0.045" aria-hidden="true"></span>
+            <span class="hero-art__dots" aria-hidden="true"></span>
+            <span class="hero-art__ring" aria-hidden="true"></span>
+
+            <figure class="polaroid torn torn--paper" style="--rot:-3deg">
+              <span class="polaroid__tape polaroid__tape--tl" aria-hidden="true"></span>
+              <span class="polaroid__tape polaroid__tape--tr" aria-hidden="true"></span>
+              <img class="polaroid__img" src="./assets/images/portrait-sang.webp" alt="Chân dung Sang Phạm" width="1100" height="1300" fetchpriority="high" decoding="async">
+              <figcaption class="polaroid__caption">
+                <span class="polaroid__name script">Sang Phạm</span>
+                <span class="polaroid__role">Product Designer · 2026</span>
+              </figcaption>
+            </figure>
+
+            <div class="hero-art__badge" aria-hidden="true">
+              <svg class="badge-ring" viewBox="0 0 200 200">
+                <defs><path id="badge-circle" d="M100,100 m-73,0 a73,73 0 1,1 146,0 a73,73 0 1,1 -146,0"/></defs>
+                <text><textPath href="#badge-circle" startOffset="0">OPEN TO WORK • PRODUCT DESIGNER • FRONT-END • </textPath></text>
+              </svg>
+              <span class="badge-sign">
+                <span>Sang</span>
+                <svg viewBox="0 0 110 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9c18-7 36 6 56 1 16-4 32 4 46-3"/><path d="M74 13c10 0 19-3 26-8"/></svg>
+              </span>
+            </div>
+
+            <div class="hero-art__note" aria-hidden="true">
+              <span class="script">Rất vui được gặp bạn!</span>
+              <svg viewBox="0 0 110 64">
+                <path class="draw" pathLength="1" d="M8 10c24 0 50 8 62 34"/>
+                <path class="draw" pathLength="1" d="M54 36c6 6 10 10 16 8 3-7 4-14 6-22" style="--draw-delay:.3s"/>
+              </svg>
+            </div>
+
+            <div class="hero-art__chip torn torn--ink torn--sm" style="--rot:4deg" aria-hidden="true">
+              Design <span>×</span> Code
+            </div>
+
+            <div class="hero-art__sticker torn torn--violet torn--xs" style="--rot:7deg" aria-hidden="true">
+              <span class="script">made with giấy &amp; code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll hero-anim" style="--d:.95s" aria-hidden="true">
+        <span class="hero__scroll-text">Cuộn để xem thêm</span>
+        <span class="hero__scroll-line"><i></i></span>
+      </div>
+    </section>
+
+    <!-- ==== MARQUEE ==== -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee torn torn--violet torn--lg">
+        <div class="marquee__viewport">
+          <div class="marquee__track">
+          <ul class="marquee__group" role="list">
+            <li>Product Design</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+            <li><em>UI/UX</em></li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+            <li>Brand Identity</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+            <li><em>Front-end</em></li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+            <li>Motion</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+            <li><em>Design System</em></li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+          </ul>
+          <ul class="marquee__group" role="list">
+            <li>Product Design</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+            <li><em>UI/UX</em></li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+            <li>Brand Identity</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+            <li><em>Front-end</em></li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+            <li>Motion</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+            <li><em>Design System</em></li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 28 14"><path d="M3 10c6-8 13-8 19-3 2 2 4 2 6 0"/></svg></li>
+          </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==== ABOUT / MANIFESTO ==== -->
+    <section class="about band band--ink" id="ve-toi" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__copy">
+            <p class="label label--light" data-reveal>
+              <span class="label__no">01</span><span>Về tôi</span><span class="label__line" aria-hidden="true"></span>
+            </p>
+            <h2 class="about__quote" id="about-title" data-reveal>
+              Thiết kế tốt không phải là thêm thật nhiều. Mà là biết <em class="em-violet">xé đi</em> những thứ không cần thiết — để điều còn lại <em class="about__u">mượt mà
+                <svg class="scribble" viewBox="0 0 180 22" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="draw" pathLength="1" d="M4 13C34 4 70 19 104 10c24-6 48-2 72 3"/>
+                </svg>
+              </em> chạm đến người dùng.
+            </h2>
+            <div class="about__text" data-reveal>
+              <p>5 năm qua, tôi đi qua giao diện người dùng, hệ thống thiết kế, nhận diện thương hiệu và cả những dòng code front-end. Tôi tin một sản phẩm hay bắt đầu từ việc lắng nghe thật kỹ, xé nhỏ vấn đề và tỉ mỉ đến từng đường nét.</p>
+              <p>Tôi không chỉ giao mockup. Tôi bàn giao trải nghiệm có thể chạy được, đo lường được và kể đúng câu chuyện của thương hiệu.</p>
+            </div>
+            <p class="about__sign" data-reveal><span class="script">— Sang Phạm,</span> người vẽ và viết code</p>
+          </div>
+
+          <div class="about__visual" data-reveal="right">
+            <div class="about__ring" aria-hidden="true"></div>
+            <figure class="about-photo torn torn--paper" style="--rot:4deg">
+              <span class="tape tape--lime about-photo__tape" aria-hidden="true"></span>
+              <img src="./assets/images/studio-sketch.webp" alt="Bàn tay phác thảo wireframe bằng bút trên giấy" width="1000" height="1100" loading="lazy" decoding="async">
+              <figcaption class="script">vẽ trước, pixel sau!</figcaption>
+            </figure>
+            <div class="about-note torn torn--lime torn--sm" style="--rot:-5deg">
+              <svg class="about-note__mark" viewBox="0 0 40 36" aria-hidden="true">
+                <path class="draw" pathLength="1" d="M20 32C11 25 4 19 4 12 4 6 10 3 15 6c2 1 4 3 5 6 1-3 3-5 5-6 5-3 11 0 11 6 0 7-7 13-16 20z"/>
+                <path class="draw" pathLength="1" d="M7 33c9-4 18-4 27 0" style="--draw-delay:.3s"/>
+              </svg>
+              <p>Nghĩ bằng tay.<br>Vẽ bằng tim.</p>
+            </div>
+            <svg class="about__arrow" viewBox="0 0 130 100" aria-hidden="true">
+              <path class="draw" pathLength="1" d="M10 12c34 2 62 22 70 62"/>
+              <path class="draw" pathLength="1" d="M62 58c6 7 12 12 18 16 9-8 18-15 30-20" style="--draw-delay:.25s"/>
+            </svg>
+            <span class="about__blob script" aria-hidden="true">about me</span>
+          </div>
+        </div>
+
+        <ul class="stats" role="list" aria-label="Một vài con số về tôi">
+          <li class="stat" data-reveal>
+            <span class="stat__num" data-count="5" data-suffix="+">5+</span>
+            <span class="stat__label">Năm kinh nghiệm<br>Design &amp; Code</span>
+          </li>
+          <li class="stat" data-reveal>
+            <span class="stat__num" data-count="32" data-suffix="+">32+</span>
+            <span class="stat__label">Dự án đã bàn giao<br>từ ý tưởng đến release</span>
+          </li>
+          <li class="stat" data-reveal>
+            <span class="stat__num" data-count="14" data-suffix="+">14+</span>
+            <span class="stat__label">Thương hiệu đồng hành<br>trong &amp; ngoài nước</span>
+          </li>
+          <li class="stat" data-reveal>
+            <span class="stat__num" data-count="4.9" data-decimals="1" data-suffix="/5">4.9/5</span>
+            <span class="stat__label">Điểm hài lòng<br>từ 20+ đối tác</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==== SELECTED WORK ==== -->
+    <section class="work section" id="du-an" aria-labelledby="work-title">
+      <div class="container">
+        <div class="work__head">
+          <div>
+            <p class="label" data-reveal>
+              <span class="label__no">02</span><span>Dự án chọn lọc</span><span class="label__line" aria-hidden="true"></span>
+            </p>
+            <h2 class="section-title" id="work-title" data-reveal>Những mảnh ghép tôi <em class="em-scribble">tự hào<svg class="scribble" viewBox="0 0 180 22" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M4 14C40 5 80 19 118 10c22-5 42-3 58 2"/></svg></em>.</h2>
+          </div>
+          <div class="work__aside" data-reveal style="--delay:.12s">
+            <p>Từ fintech, thương hiệu trà Việt đến thời trang bền vững — mỗi dự án là một bài toán khác nhau, nhưng đều bắt đầu bằng một câu hỏi: <strong>Làm sao cho mượt hơn?</strong></p>
+            <span class="hand-note">bấm vào từng mảnh để xem chi tiết
+              <svg viewBox="0 0 70 44" aria-hidden="true"><path class="draw" pathLength="1" d="M4 6c20 1 36 10 48 28"/><path class="draw" pathLength="1" d="M42 32c5 4 8 5 12 3 2-5 3-10 4-16"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="filters" role="group" aria-label="Lọc dự án theo lĩnh vực" data-reveal>
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Tất cả <span>04</span></button>
+          <button class="filter" type="button" data-filter="product" aria-pressed="false">Sản phẩm số <span>02</span></button>
+          <button class="filter" type="button" data-filter="brand" aria-pressed="false">Thương hiệu <span>02</span></button>
+          <button class="filter" type="button" data-filter="web" aria-pressed="false">Web <span>03</span></button>
+        </div>
+
+        <div class="work__grid" id="work-grid">
+          <!-- 01 · LỤA -->
+          <article class="project project--a" data-categories="product" data-project="lua" data-reveal>
+            <div class="project__frame torn torn--paper" style="--rot:-1.1deg">
+              <div class="project__media">
+                <img src="./assets/images/project-lua.webp" alt="Giao diện ứng dụng ví số Lụa trên điện thoại và laptop" width="1400" height="1050" loading="lazy" decoding="async">
+              </div>
+              <span class="project__no torn torn--violet torn--sm" style="--rot:-8deg">01</span>
+              <span class="project__kind">Fintech · Mobile App</span>
+              <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-ur"/></svg></span>
+            </div>
+            <button class="project__hit" type="button" data-open-project="lua" aria-label="Xem chi tiết dự án Lụa — ví số mềm như lụa"></button>
+            <div class="project__body">
+              <div class="project__head">
+                <h3 class="project__title">Lụa <span>— ví số mềm như lụa</span></h3>
+                <span class="project__metric"><strong>+38%</strong> tỉ lệ kích hoạt</span>
+              </div>
+              <p class="project__desc">Thiết kế lại hành trình tiết kiệm cho ứng dụng ví số: ít chữ hơn, nhiều tin cậy hơn, mượt từ lần chạm đầu tiên.</p>
+              <div class="project__foot">
+                <ul class="tags" role="list"><li>Product Design</li><li>Design System</li><li>Prototype</li></ul>
+                <span class="project__more">Xem case study <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 · TRÀ MỘC -->
+          <article class="project project--b" data-categories="brand web" data-project="tramoc" data-reveal>
+            <div class="project__frame torn torn--paper" style="--rot:1.4deg">
+              <div class="project__media">
+                <img src="./assets/images/project-tramoc.webp" alt="Ấm trà trắng và chén trà trên khay gỗ — nhận diện thương hiệu Trà Mộc" width="1400" height="1050" loading="lazy" decoding="async">
+              </div>
+              <span class="project__no torn torn--lime torn--sm" style="--rot:7deg">02</span>
+              <span class="project__kind">Trà Việt · Brand &amp; Web</span>
+              <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-ur"/></svg></span>
+            </div>
+            <button class="project__hit" type="button" data-open-project="tramoc" aria-label="Xem chi tiết dự án Trà Mộc — trà Việt kể bằng giấy"></button>
+            <div class="project__body">
+              <div class="project__head">
+                <h3 class="project__title">Trà Mộc <span>— trà Việt, kể bằng giấy</span></h3>
+                <span class="project__metric"><strong>+61%</strong> đơn hàng online</span>
+              </div>
+              <p class="project__desc">Bộ nhận diện và website bán trà thủ công lấy cảm hứng từ giấy dó, mộc bản và nhịp thở chậm.</p>
+              <div class="project__foot">
+                <ul class="tags" role="list"><li>Brand Identity</li><li>Web Design</li><li>Packaging</li></ul>
+                <span class="project__more">Xem case study <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · SÓNG -->
+          <article class="project project--c" data-categories="product web" data-project="song" data-reveal>
+            <div class="project__frame torn torn--paper" style="--rot:-1.6deg">
+              <div class="project__media">
+                <img src="./assets/images/project-song.webp" alt="Mũi thuyền gỗ trên hồ nước xanh giữa núi đá — dự án Sóng" width="1400" height="1050" loading="lazy" decoding="async">
+              </div>
+              <span class="project__no torn torn--teal torn--sm" style="--rot:-6deg">03</span>
+              <span class="project__kind">Du lịch · Web App</span>
+              <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-ur"/></svg></span>
+            </div>
+            <button class="project__hit" type="button" data-open-project="song" aria-label="Xem chi tiết dự án Sóng — chạm là đi, không cần nghĩ"></button>
+            <div class="project__body">
+              <div class="project__head">
+                <h3 class="project__title">Sóng <span>— chạm là đi, không cần nghĩ</span></h3>
+                <span class="project__metric"><strong>4.8★</strong> điểm hài lòng</span>
+              </div>
+              <p class="project__desc">Web app lên lịch trình bằng cảm hứng: chọn cảm xúc, Sóng lo phần còn lại. Hành trình 3 bước, gọn trong một màn hình.</p>
+              <div class="project__foot">
+                <ul class="tags" role="list"><li>UX Research</li><li>UI Design</li><li>Front-end</li></ul>
+                <span class="project__more">Xem case study <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 · HẠT -->
+          <article class="project project--d" data-categories="brand web" data-project="hat" data-reveal>
+            <div class="project__frame torn torn--paper" style="--rot:1.1deg">
+              <div class="project__media">
+                <img src="./assets/images/project-hat.webp" alt="Những chiếc áo màu be, nâu, kem treo trên giá gỗ — thương hiệu thời trang bền vững Hạt" width="1400" height="1050" loading="lazy" decoding="async">
+              </div>
+              <span class="project__no torn torn--violet torn--sm" style="--rot:8deg">04</span>
+              <span class="project__kind">Thời trang bền vững · Brand &amp; Web</span>
+              <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-ur"/></svg></span>
+            </div>
+            <button class="project__hit" type="button" data-open-project="hat" aria-label="Xem chi tiết dự án Hạt — thời trang chậm, sống bền lâu"></button>
+            <div class="project__body">
+              <div class="project__head">
+                <h3 class="project__title">Hạt <span>— thời trang chậm, sống bền lâu</span></h3>
+                <span class="project__metric"><strong>+47%</strong> doanh thu online</span>
+              </div>
+              <p class="project__desc">Thương hiệu thời trang tái chế từ vải tồn: nhận diện ấm, bao bì giấy tái sử dụng và hành trình mua sắm minh bạch từ sợi chỉ.</p>
+              <div class="project__foot">
+                <ul class="tags" role="list"><li>Brand Strategy</li><li>Art Direction</li><li>Web Design</li></ul>
+                <span class="project__more">Xem case study <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="work__pss" data-reveal><span class="script">P.S.</span> Còn vài case study đang giấu trong ngăn kéo — tôi sẽ kể tiếp khi mình gặp nhau!</p>
+      </div>
+    </section>
+
+    <!-- ==== EXPERIENCE & SKILLS ==== -->
+    <section class="journey section--sand" id="kinh-nghiem" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="label" data-reveal>
+              <span class="label__no">03</span><span>Kinh nghiệm &amp; Kỹ năng</span><span class="label__line" aria-hidden="true"></span>
+            </p>
+            <h2 class="section-title" id="journey-title" data-reveal>Qua những <em class="em-scribble">nẻo đường<svg class="scribble" viewBox="0 0 180 22" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M4 14C40 5 80 19 118 10c22-5 42-3 58 2"/></svg></em>,<br>vẫn đang <span class="hl hl--ink">mài nét.</span></h2>
+          </div>
+          <p class="section-head__lead" data-reveal style="--delay:.12s">Từ startup fintech đến studio sáng tạo, mỗi vai trò dạy tôi một điều: sản phẩm tốt là sản phẩm được làm cẩn thận từ cả hai phía — <strong>thiết kế</strong> và <strong>kỹ thuật</strong>.</p>
+        </div>
+
+        <div class="journey__grid">
+          <div class="timeline torn torn--ink torn--lg" style="--rot:-0.5deg" data-reveal="left">
+            <div class="timeline__top">
+              <span class="timeline__kicker">Hành trình</span>
+              <span class="timeline__years script">2020 → nay</span>
+            </div>
+            <ol class="timeline__list" role="list">
+              <li class="tl-item">
+                <span class="tl-item__year">2023 — nay</span>
+                <div class="tl-item__body">
+                  <h3>Senior Product Designer</h3>
+                  <p class="tl-item__co">Bloom Studio · Remote</p>
+                  <p>Dẫn dắt thiết kế cho 3 sản phẩm fintech &amp; wellness; xây design system dùng chung cho 4 squad; đồng hành cùng team engineer từ concept đến release.</p>
+                </div>
+              </li>
+              <li class="tl-item">
+                <span class="tl-item__year">2021 — 2023</span>
+                <div class="tl-item__body">
+                  <h3>Product Designer <small>(UI/UX + Front-end)</small></h3>
+                  <p class="tl-item__co">Fintech Startup · TP.HCM</p>
+                  <p>Phụ trách luồng onboarding, ví số và dashboard; cắt giảm 35% thao tác thừa; trực tiếp code giao diện bằng React &amp; Tailwind CSS.</p>
+                </div>
+              </li>
+              <li class="tl-item">
+                <span class="tl-item__year">2020 — 2021</span>
+                <div class="tl-item__body">
+                  <h3>UI/UX Designer</h3>
+                  <p class="tl-item__co">Creative Agency · TP.HCM</p>
+                  <p>Thiết kế website, landing page và nhận diện thương hiệu cho hơn 10 khách hàng ngành F&amp;B, giáo dục và bán lẻ.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="timeline__foot">
+              <a class="btn btn--violet" href="./assets/Sang-Pham-CV.pdf" download>
+                <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
+                <span>Tải CV đầy đủ (PDF)</span>
+              </a>
+              <span class="timeline__hint script">bản 1 trang, in ra là đẹp!</span>
+            </div>
+          </div>
+
+          <div class="skills" data-reveal="right" style="--delay:.12s">
+            <div class="skills__block">
+              <h3 class="skills__title">Tôi giỏi nhất ở <span class="script">(và thích nhất)</span></h3>
+              <ul class="strengths" role="list">
+                <li class="strength">
+                  <span class="strength__no">01</span>
+                  <div>
+                    <h4>Product Thinking</h4>
+                    <p>Đặt đúng câu hỏi trước khi vẽ. Hiểu người dùng, hiểu mục tiêu kinh doanh, hiểu điều gì thực sự tạo ra khác biệt.</p>
+                  </div>
+                </li>
+                <li class="strength">
+                  <span class="strength__no">02</span>
+                  <div>
+                    <h4>Interface &amp; Visual</h4>
+                    <p>Bố cục, typography, màu sắc và chuyển động — mỗi chi tiết đều có lý do, không trang trí cho vui.</p>
+                  </div>
+                </li>
+                <li class="strength">
+                  <span class="strength__no">03</span>
+                  <div>
+                    <h4>Code &amp; Prototype</h4>
+                    <p>HTML, CSS, JavaScript, React và Framer — đủ để làm thật, test thật và nói cùng ngôn ngữ với engineer.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="skills__block">
+              <h3 class="skills__title">Vũ khí trong túi</h3>
+              <ul class="tools" role="list" aria-label="Công cụ sử dụng">
+                <li class="tool" style="--rot:-2deg">Figma</li>
+                <li class="tool" style="--rot:1.5deg">Framer</li>
+                <li class="tool" style="--rot:-1deg">Illustrator</li>
+                <li class="tool" style="--rot:2deg">Photoshop</li>
+                <li class="tool" style="--rot:-1.5deg">After Effects</li>
+                <li class="tool" style="--rot:1deg">React</li>
+                <li class="tool" style="--rot:-2deg">TypeScript</li>
+                <li class="tool" style="--rot:1.5deg">Next.js</li>
+                <li class="tool" style="--rot:-1deg">Tailwind CSS</li>
+                <li class="tool" style="--rot:2deg">Webflow</li>
+                <li class="tool" style="--rot:-1.5deg">Notion</li>
+                <li class="tool" style="--rot:1deg">Jira</li>
+              </ul>
+            </div>
+
+            <div class="skills__block">
+              <h3 class="skills__title">Nền tảng &amp; chứng chỉ</h3>
+              <ul class="edu" role="list">
+                <li>
+                  <span class="edu__year">2016 — 2020</span>
+                  <div><strong>Cử nhân Thiết kế Đồ họa</strong><span>Đại học Mỹ thuật TP.HCM</span></div>
+                </li>
+                <li>
+                  <span class="edu__year">2021</span>
+                  <div><strong>Google UX Design Certificate</strong><span>Coursera · 7 khóa học</span></div>
+                </li>
+                <li>
+                  <span class="edu__year">Ngoại ngữ</span>
+                  <div><strong>Tiếng Anh — IELTS 7.0</strong><span>Đọc tài liệu &amp; trao đổi công việc tự tin</span></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==== PROCESS ==== -->
+    <section class="process section" id="quy-trinh" aria-labelledby="process-title">
+      <div class="container">
+        <div class="process__head">
+          <div>
+            <p class="label" data-reveal>
+              <span class="label__no">04</span><span>Cách tôi làm việc</span><span class="label__line" aria-hidden="true"></span>
+            </p>
+            <h2 class="section-title" id="process-title" data-reveal>Rối rắm đến mấy,<br>cũng <em class="em-scribble">mượt<svg class="scribble" viewBox="0 0 140 22" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M4 14C32 5 62 19 92 10c16-5 32-3 46 2"/></svg></em> thành hình.</h2>
+          </div>
+          <p class="process__note" data-reveal style="--delay:.1s">
+            <span class="script">quy trình 4 bước,<br>không màu mè — chỉ để làm cho ra chuyện!</span>
+            <svg viewBox="0 0 100 60" aria-hidden="true"><path class="draw" pathLength="1" d="M6 10c24 2 44 12 58 34"/><path class="draw" pathLength="1" d="M50 38c5 5 9 7 14 6 4-6 6-13 8-21"/></svg>
+          </p>
+        </div>
+
+        <div class="process__steps">
+          <svg class="process__line" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
+            <path class="draw" pathLength="1" d="M20 72C110 14 190 112 300 62S480 20 600 66 780 112 900 56 1080 28 1184 72"/>
+          </svg>
+
+          <article class="step step--paper torn torn--paper torn--lg" style="--rot:-1.8deg" data-reveal>
+            <span class="tape tape--violet" aria-hidden="true"></span>
+            <div class="step__top"><span class="step__no">01</span><span class="step__tag">Hiểu</span></div>
+            <h3 class="step__title">Lắng nghe thật kỹ</h3>
+            <p>Hỏi “vì sao” đến khi chạm tới gốc rễ. Hiểu người dùng, hiểu mục tiêu kinh doanh, hiểu cả những điều chưa được nói ra.</p>
+            <svg class="step__doodle" viewBox="0 0 72 72" aria-hidden="true">
+              <path d="M36 14c-11 0-19 8-19 19v14a6 6 0 0 0 6 6h4V35h-8"/><path d="M55 14c11 0 19 8 19 19v14a6 6 0 0 1-6 6h-4V35h8" transform="translate(-8 0)"/>
+            </svg>
+          </article>
+
+          <article class="step step--lime torn torn--lime torn--lg" style="--rot:1.4deg; --delay:.08s" data-reveal>
+            <span class="tape tape--ink" aria-hidden="true"></span>
+            <div class="step__top"><span class="step__no">02</span><span class="step__tag">Tách</span></div>
+            <h3 class="step__title">Xé nhỏ vấn đề</h3>
+            <p>Chia bài toán lớn thành từng mảnh vừa tay. Ưu tiên mảnh nào tạo giá trị trước, mảnh nào chỉ để làm đẹp thì xếp sau.</p>
+            <svg class="step__doodle" viewBox="0 0 72 72" aria-hidden="true">
+              <path d="M12 14h20l14 14-20 20-14-14z" fill="none"/><path d="M42 40l20 20M50 30l12 12M30 8l6 8M52 10l-8 6"/>
+            </svg>
+          </article>
+
+          <article class="step step--violet torn torn--violet torn--lg" style="--rot:-1deg; --delay:.16s" data-reveal>
+            <span class="tape tape--lime" aria-hidden="true"></span>
+            <div class="step__top"><span class="step__no">03</span><span class="step__tag">Vẽ</span></div>
+            <h3 class="step__title">Vẽ nét đầu tiên</h3>
+            <p>Phác nhanh, dựng prototype thật sớm, test với người dùng thật. Sai sớm còn kịp sửa — và còn kịp làm cho thật đẹp.</p>
+            <svg class="step__doodle" viewBox="0 0 72 72" aria-hidden="true">
+              <path d="M10 58c14-22 28-38 46-46l6 8c-14 14-28 28-40 40l-14 4z"/><path d="M48 22l6 8M8 62l12-4"/>
+            </svg>
+          </article>
+
+          <article class="step step--teal torn torn--teal torn--lg" style="--rot:1.8deg" data-reveal style="--delay:.24s">
+            <span class="tape tape--paper" aria-hidden="true"></span>
+            <div class="step__top"><span class="step__no">04</span><span class="step__tag">Mài</span></div>
+            <h3 class="step__title">Mài cho mượt</h3>
+            <p>Tinh chỉnh từng chuyển động, từng trạng thái, từng câu chữ. Đo lường sau khi release để biết điều gì thực sự hiệu quả.</p>
+            <svg class="step__doodle" viewBox="0 0 72 72" aria-hidden="true">
+              <path d="M12 52c18-2 34-18 44-38"/><path d="M42 12l16-4-4 16"/><path d="M14 62h44" stroke-dasharray="3 6"/>
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==== TESTIMONIALS ==== -->
+    <section class="voices section--sand" id="danh-gia" aria-labelledby="voices-title">
+      <div class="container">
+        <div class="voices__head">
+          <p class="label label--center" data-reveal>
+            <span class="label__no">05</span><span>Người đồng hành nói gì</span><span class="label__line" aria-hidden="true"></span>
+          </p>
+          <h2 class="section-title section-title--center" id="voices-title" data-reveal>Lời thật từ những <em class="em-scribble">người đã làm cùng<svg class="scribble" viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M4 14C52 5 104 19 156 10c28-5 56-3 80 2"/></svg></em>.</h2>
+        </div>
+
+        <div class="voices__grid">
+          <figure class="voice torn torn--paper torn--lg" style="--rot:-1.4deg" data-reveal>
+            <span class="tape tape--lime" aria-hidden="true"></span>
+            <div class="voice__stars" role="img" aria-label="5 trên 5 sao">
+              <svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg>
+            </div>
+            <blockquote>“Sang là kiểu designer hiếm: vẽ đẹp mà vẫn hỏi ngược về mục tiêu kinh doanh. Nhờ cậu ấy, luồng onboarding của Lụa nhẹ như lụa — và số liệu cũng nói vậy.”</blockquote>
+            <figcaption>
+              <span class="voice__avatar voice__avatar--teal" aria-hidden="true">MA</span>
+              <span class="voice__who"><strong>Nguyễn Minh Anh</strong><small>Head of Product · Bloom Studio</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="voice voice--ink torn torn--ink torn--lg" style="--rot:0.9deg; --delay:.1s" data-reveal>
+            <span class="tape tape--violet" aria-hidden="true"></span>
+            <div class="voice__stars" role="img" aria-label="5 trên 5 sao">
+              <svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg>
+            </div>
+            <blockquote>“Mình thích cách Sang bóc tách vấn đề: xé nhỏ, xếp lại, rồi ghép thành trải nghiệm rất riêng. Làm việc với cậu ấy, design và code cuối cùng nói cùng một ngôn ngữ.”</blockquote>
+            <figcaption>
+              <span class="voice__avatar voice__avatar--violet" aria-hidden="true">QB</span>
+              <span class="voice__who"><strong>Trần Quốc Bảo</strong><small>Tech Lead · Fintech Startup</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="voice torn torn--lime torn--lg" style="--rot:-0.7deg; --delay:.2s" data-reveal>
+            <span class="tape tape--paper" aria-hidden="true"></span>
+            <div class="voice__stars" role="img" aria-label="5 trên 5 sao">
+              <svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg><svg class="icon icon--fill"><use href="#icon-star"/></svg>
+            </div>
+            <blockquote>“Không chỉ giao đúng hẹn, Sang còn tự tay chỉnh từng chuyển động đến khi cả team gật gù. Một người đồng đội tỉ mỉ và cực kỳ dễ làm việc.”</blockquote>
+            <figcaption>
+              <span class="voice__avatar voice__avatar--ink" aria-hidden="true">TH</span>
+              <span class="voice__who"><strong>Lê Thu Hà</strong><small>Brand Manager · Trà Mộc</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==== CONTACT + FOOTER ==== -->
+    <section class="contact band band--ink band--contact" id="lien-he" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__grid">
+          <div class="contact__copy">
+            <p class="label label--light" data-reveal>
+              <span class="label__no">06</span><span>Liên hệ</span><span class="label__line" aria-hidden="true"></span>
+            </p>
+            <h2 class="contact__title" id="contact-title" data-reveal>Cùng nhau làm điều gì đó <em class="contact__em">khó quên<svg class="scribble" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M5 15C40 5 90 21 134 11c22-5 44-3 61 2"/></svg></em> nhé?</h2>
+            <p class="contact__lead" data-reveal>Tôi đang tìm cơ hội <strong>Product Designer / Front-end</strong> (hoặc hybrid!) tại TP.HCM hay remote. Nếu bạn cần một người vừa nghĩ đẹp, vừa làm mượt — nhắn tôi nhé.</p>
+
+            <div class="contact__status torn torn--lime torn--sm" style="--rot:-1.6deg" data-reveal>
+              <span class="status"><i class="status__dot" aria-hidden="true"></i>Sẵn sàng cho dự án mới</span>
+              <span class="contact__status-type">Full-time · Hybrid · Remote</span>
+            </div>
+
+            <div class="contact__direct" data-reveal>
+              <span class="contact__label">Email trực tiếp</span>
+              <div class="contact__email-row">
+                <a class="contact__email" href="mailto:hello@sangpham.design">hello@sangpham.design</a>
+                <button class="copy-btn" type="button" data-copy="hello@sangpham.design" aria-label="Sao chép địa chỉ email">
+                  <svg class="icon icon--copy" aria-hidden="true"><use href="#icon-copy"/></svg>
+                  <svg class="icon icon--check" aria-hidden="true"><use href="#icon-check"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <p class="contact__phone">Hoặc gọi / nhắn Zalo: <a href="tel:+84912345678">0912 345 678</a></p>
+            </div>
+
+            <ul class="socials" role="list" aria-label="Mạng xã hội" data-reveal>
+              <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#icon-arrow-ur"/></svg></a></li>
+              <li><a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance <svg class="icon" aria-hidden="true"><use href="#icon-arrow-ur"/></svg></a></li>
+              <li><a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer">Dribbble <svg class="icon" aria-hidden="true"><use href="#icon-arrow-ur"/></svg></a></li>
+              <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow-ur"/></svg></a></li>
+            </ul>
+          </div>
+
+          <div class="contact__form-wrap" data-reveal="right" style="--delay:.14s">
+            <form class="contact-form torn torn--paper torn--lg" id="contact-form" action="mailto:hello@sangpham.design" method="post" enctype="text/plain">
+              <span class="tape tape--violet contact-form__tape" aria-hidden="true"></span>
+              <div class="contact-form__head">
+                <h3 class="script">Gửi lời chào nhanh!</h3>
+                <p>Điền vài dòng, tôi sẽ phản hồi trong vòng 24 giờ.</p>
+              </div>
+              <div class="field">
+                <label for="cf-name">Tên của bạn <span aria-hidden="true">*</span></label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="VD: Minh Anh" required>
+              </div>
+              <div class="field">
+                <label for="cf-email">Email <span aria-hidden="true">*</span></label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="ban@congty.com" required>
+              </div>
+              <div class="field">
+                <label for="cf-role">Bạn đang tuyển vị trí nào?</label>
+                <div class="select-wrap">
+                  <select id="cf-role" name="role">
+                    <option>Product Designer</option>
+                    <option>Front-end Developer</option>
+                    <option>Hybrid Designer – Developer</option>
+                    <option>Freelance / Hợp tác dự án</option>
+                    <option>Khác / Chỉ muốn làm quen</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cf-message">Lời nhắn <span aria-hidden="true">*</span></label>
+                <textarea id="cf-message" name="message" rows="3" placeholder="Kể tôi nghe về team và dự án bạn đang làm nhé..." required></textarea>
+              </div>
+              <button class="btn btn--ink contact-form__submit" type="submit">
+                <span>Gửi lời chào</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-ur"/></svg>
+              </button>
+              <p class="contact-form__hint" id="form-status" role="status" aria-live="polite">Nút gửi sẽ mở ứng dụng email của bạn với nội dung đã soạn sẵn — không lưu dữ liệu ở đâu khác.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer__giant" aria-hidden="true">
+            <span class="footer__name">SANG PHẠM</span>
+            <span class="footer__sign">
+              <span class="footer__sign-name">Sang Phạm</span>
+              <svg class="footer__sign-swash" viewBox="0 0 132 18" preserveAspectRatio="none"><path d="M3 11c26-9 50 7 80 0 16-4 30 1 46-5"/><path d="M62 15c22-1 42-5 60-11"/></svg>
+            </span>
+          </div>
+          <div class="footer__bar">
+            <p>© 2026 Sang Phạm. Làm bằng giấy, mực &amp; một chút code.</p>
+            <p class="footer__meta"><span id="local-time">TP.HCM</span><span class="footer__dot" aria-hidden="true">·</span><a href="#top">Về đầu trang <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></a></p>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ==== PROJECT DIALOG ==== -->
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <button class="project-dialog__close" type="button" data-dialog-close aria-label="Đóng chi tiết dự án">
+      <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+    </button>
+    <div class="project-dialog__content" id="dialog-content"></div>
+  </dialog>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Về đầu trang">
+    <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

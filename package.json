@@ -1,0 +1,15 @@
+{
+  "name": "sangpham-landingpage",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfolio landing page của Sang Phạm — Product Designer & Front-end Developer, phong cách art giấy xé.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "devDependencies": {
+    "vite": "^7.2.4"
+  }
+}

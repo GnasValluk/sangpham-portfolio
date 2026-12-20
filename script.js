@@ -12,124 +12,200 @@
   const finePointer = window.matchMedia('(pointer: fine)');
 
   /* ----------------------------------------------------------------------
-     1. Dữ liệu case study (placeholder — thay bằng nội dung thật của bạn)
+     1. Dữ liệu dự án & case study
      ---------------------------------------------------------------------- */
   const PROJECTS = {
-    lua: {
+    qrgate: {
       no: '01',
-      kind: 'Fintech · Mobile App',
+      kind: 'Quân đội · Phần mềm nội bộ',
       year: '2025',
-      title: 'Lụa',
-      subtitle: '— ví số mềm như lụa',
-      lede: 'Một ứng dụng ví số cho người mới bắt đầu tiết kiệm: bỏ bớt biểu mẫu rườm rà, thay bằng từng bước nhỏ, dễ hiểu và đủ tin cậy để người dùng dám bấm “bắt đầu”.',
+      title: 'QR Doanh Trại',
+      subtitle: '— quản lý ra vào bằng mã QR',
+      lede: 'Trong thời gian phục vụ tại ngũ, tôi phát triển phần mềm quản lý ra vào doanh trại bằng mã QR — một sáng kiến được đơn vị chứng nhận và đang phục vụ nội bộ.',
       meta: [
-        { label: 'Vai trò', value: 'Lead Product Designer' },
-        { label: 'Team', value: '2 designers · 6 engineers · 1 PM' },
-        { label: 'Thời gian', value: '12 tuần' },
-        { label: 'Công cụ', value: 'Figma, Framer, Maze, React' }
+        { label: 'Vai trò', value: 'Tác giả & người phát triển' },
+        { label: 'Bối cảnh', value: 'Phục vụ tại ngũ' },
+        { label: 'Thời gian', value: '2025' },
+        { label: 'Trạng thái', value: 'Đang dùng nội bộ' }
       ],
-      cover: './assets/images/project-lua.webp',
-      coverAlt: 'Giao diện ứng dụng ví số Lụa trên điện thoại và laptop',
-      challenge: 'Người dùng mới bỏ cuộc ngay ở bước xác minh danh tính vì có tới 9 biểu mẫu liên tiếp, thuật ngữ tài chính khó hiểu và cảm giác “app này không đáng tin”. Team cần tăng tỉ lệ kích hoạt mà không nới lỏng tiêu chuẩn bảo mật.',
+      cover: './assets/images/project-qrgate-wide.webp',
+      coverAlt: 'Nền đỏ với Quốc huy Việt Nam và hoạ tiết mã QR — bìa dự án QR Doanh Trại',
+      challenge: 'Việc ra vào doanh trại hằng ngày cần được ghi nhận rõ ràng, nhanh và tra cứu được, nhưng cách ghi chép thủ công dễ sót, khó tổng hợp và mất thời gian.',
       steps: [
-        'Rút gọn onboarding từ 9 bước xuống còn 4, dùng progressive disclosure để chỉ hỏi đúng thứ cần ở từng thời điểm.',
-        'Xây design system “Lụa” với 120+ component và token màu, giúp team design & engineer ship nhanh mà vẫn nhất quán.',
-        'Dựng prototype tương tác, test với 18 người dùng thật qua 3 vòng và tinh chỉnh microcopy theo đúng cách họ nói.'
+        'Thiết kế luồng xác thực bằng mã QR cho từng lượt vào – ra, không cần ghi chép tay.',
+        'Ghi nhận tự động và lưu lại lịch sử để tra cứu nhanh theo ngày, theo người.',
+        'Tối ưu thao tác gọn gàng để dùng thuận tiện trong môi trường công tác nội bộ.'
       ],
       results: [
-        { value: '+38%', label: 'Tỉ lệ kích hoạt trong 30 ngày đầu' },
-        { value: '−41%', label: 'Thời gian hoàn tất onboarding' },
-        { value: '4.7/5', label: 'Điểm dễ sử dụng (Maze, n = 42)' }
+        { value: '01', label: 'Chứng nhận sáng kiến cấp đơn vị' },
+        { value: 'QR', label: 'Xác thực lượt vào – ra' },
+        { value: 'Nội bộ', label: 'Đang sử dụng, không công khai mã nguồn' }
       ],
-      sub: './assets/images/project-lua-ui.webp',
-      subAlt: 'Bảng điều khiển phân tích với biểu đồ nhiều màu'
+      sub: './assets/images/project-qrgate-detail.webp',
+      subAlt: 'Quốc huy Việt Nam trên nền đỏ với hoạ tiết mã QR',
+      cta: 'Phần mềm nội bộ — muốn nghe kể kỹ hơn? Nhắn cho tôi nhé!'
     },
-    tramoc: {
+    sparkdrop: {
       no: '02',
-      kind: 'Trà Việt · Brand & Web',
-      year: '2024',
-      title: 'Trà Mộc',
-      subtitle: '— trà Việt, kể bằng giấy',
-      lede: 'Một thương hiệu trà thủ công 20 năm tuổi bước ra online: vẫn giữ hồn làng nghề, nhưng khoác lên diện mạo mới đủ gần gũi để người trẻ chịu dừng lại và mua thử.',
+      kind: 'LAN · Ứng dụng đa nền tảng',
+      year: '2026',
+      title: 'SparkDrop',
+      subtitle: '— truyền file & chat qua LAN',
+      lede: 'SparkDrop giúp gửi file và trò chuyện giữa các thiết bị trong cùng mạng LAN — không cần tài khoản, không cần server, không thu thập dữ liệu.',
       meta: [
-        { label: 'Vai trò', value: 'Brand & Web Designer' },
-        { label: 'Team', value: '1 designer · 1 illustrator · 3 engineers' },
-        { label: 'Thời gian', value: '8 tuần' },
-        { label: 'Công cụ', value: 'Illustrator, Figma, Photoshop, Webflow' }
+        { label: 'Vai trò', value: 'Tác giả & người phát triển' },
+        { label: 'Nền tảng', value: 'Windows · Android · macOS · iOS' },
+        { label: 'Công nghệ', value: 'Flutter + Rust' },
+        { label: 'Giấy phép', value: 'Apache-2.0' }
       ],
-      cover: './assets/images/project-tramoc.webp',
-      coverAlt: 'Ấm trà trắng và chén trà trên khay gỗ của thương hiệu Trà Mộc',
-      challenge: 'Trà Mộc có chất lượng tốt và câu chuyện đẹp, nhưng hình ảnh cũ bị chìm giữa hàng trăm thương hiệu trà khác. Website cũ khó mua, tốc độ chậm, khiến khách xem xong rồi rời đi.',
+      cover: './assets/images/project-sparkdrop-wide.webp',
+      coverAlt: 'Ảnh chụp trang web chính thức của SparkDrop',
+      challenge: 'Chuyển file qua cloud hay mạng xã hội phụ thuộc vào tài khoản, internet và dễ lộ dữ liệu — trong khi các thiết bị trong cùng một mạng LAN hoàn toàn có thể kết nối trực tiếp với nhau.',
       steps: [
-        'Định vị lại thương hiệu quanh hình ảnh giấy dó, mộc bản và nhịp thở chậm; chọn bảng màu nâu trầm — kem — xanh trà.',
-        'Thiết kế hệ thống bao bì cho 6 loại trà, kèm bộ ấn phẩm mạng xã hội và câu chuyện từng vùng nguyên liệu.',
-        'Làm website kể chuyện làng nghề, giỏ hàng tối giản 2 bước và trang quà tặng theo mùa, tối ưu cho cả điện thoại.'
+        'Thiết kế giao diện bằng Flutter, xử lý mạng và mã hoá bằng lõi Rust.',
+        'Hỗ trợ 6 kiểu kết nối LAN, xác thực lẫn nhau bằng TLS 1.3 và ghim fingerprint.',
+        'Bổ sung chat, lịch sử hội thoại cục bộ và xem trước media — không cần server, không telemetry.'
       ],
       results: [
-        { value: '+61%', label: 'Đơn hàng online trong quý đầu' },
-        { value: '2.4×', label: 'Thời gian xem trang trung bình' },
-        { value: '6 bộ', label: 'Bao bì & hơn 120 ấn phẩm social' }
+        { value: '4', label: 'Nền tảng: Windows, Android, macOS, iOS' },
+        { value: '0', label: 'Server · tài khoản · telemetry' },
+        { value: 'TLS 1.3', label: 'Mã hoá hai chiều, ghim fingerprint' }
       ],
-      sub: './assets/images/project-tramoc-tea.webp',
-      subAlt: 'Ly trà đá màu hổ phách trên bàn gỗ tối'
+      sub: './assets/images/project-sparkdrop-app.webp',
+      subAlt: 'Màn hình trò chuyện và chuyển file thật của SparkDrop',
+      links: [
+        { label: 'Xem website', href: 'https://gnasvalluk.github.io/SparkDrop/' },
+        { label: 'Mã nguồn GitHub', href: 'https://github.com/GnasValluk/SparkDrop' }
+      ]
     },
-    song: {
+    sangmorse: {
       no: '03',
-      kind: 'Du lịch · Web App',
-      year: '2024',
-      title: 'Sóng',
-      subtitle: '— chạm là đi, không cần nghĩ',
-      lede: 'Web app lên lịch trình theo cảm hứng: bạn chọn “muốn đi đâu, thích gì”, Sóng lo phần còn lại. Hành trình ba bước, gọn trong một màn hình, không mở mười tab như trước.',
+      kind: 'Mobile · Học Morse',
+      year: '2026',
+      title: 'Sangmorse',
+      subtitle: '— học & luyện nghe Morse',
+      lede: 'Sangmorse là ứng dụng luyện nhận tín hiệu Morse song ngữ, mô phỏng máy thu sóng ngắn chân thật và hỗ trợ tổ chức thi trên LAN với kết quả được ký số.',
       meta: [
-        { label: 'Vai trò', value: 'Product Designer & Front-end' },
-        { label: 'Team', value: '2 designers · 4 engineers' },
-        { label: 'Thời gian', value: '10 tuần' },
-        { label: 'Công cụ', value: 'Figma, Framer, React, Mapbox' }
+        { label: 'Vai trò', value: 'Tác giả & người phát triển' },
+        { label: 'Nền tảng', value: 'Android · Windows · macOS · iOS' },
+        { label: 'Công nghệ', value: 'Dart / Flutter' },
+        { label: 'Chuẩn tín hiệu', value: 'ITU-R M.1677' }
       ],
-      cover: './assets/images/project-song.webp',
-      coverAlt: 'Mũi thuyền gỗ trên hồ nước xanh giữa núi đá hùng vĩ',
-      challenge: 'Du khách thích tự lên lịch trình nhưng mệt vì phải gom thông tin từ 5–7 nguồn khác nhau. Ý tưởng ban đầu là một form dài liệt kê mọi sở thích — nghe đã thấy mệt.',
+      cover: './assets/images/project-sangmorse-wide.webp',
+      coverAlt: 'Ảnh chụp trang web chính thức của Sangmorse',
+      challenge: 'Học nghe Morse cần luyện tai đều đặn với tín hiệu chuẩn, nhưng phần lớn tài liệu hiện có khô khan và thiếu môi trường thực hành, tổ chức thi đáng tin cậy.',
       steps: [
-        'Phỏng vấn 12 du khách tự túc, nhận ra họ chọn chuyến đi bằng “cảm giác” trước khi quan tâm điểm đến cụ thể.',
-        'Thiết kế onboarding mood-first 3 bước, gợi ý lịch trình theo nhịp độ, ngân sách và thời gian rảnh.',
-        'Dựng bản đồ kéo-thả trực quan, đồng thời tự code front-end prototype bằng React để kiểm chứng tốc độ và cảm giác mượt.'
+        'Xây lộ trình luyện nghe theo phương pháp Koch, bài học song ngữ và bảng tín hiệu theo chuẩn ITU-R M.1677.',
+        'Mô phỏng máy thu sóng ngắn với âm thanh 48 kHz · 16-bit, tự kiểm tra và theo dõi tiến độ.',
+        'Làm nền tảng thi qua LAN: đề thi và kết quả được ký số Ed25519, chạy 100% offline.'
       ],
       results: [
-        { value: '−45%', label: 'Thời gian lên kế hoạch chuyến đi' },
-        { value: '4.8/5', label: 'Điểm hài lòng (beta, n = 64)' },
-        { value: '72%', label: 'Người dùng hoàn tất lịch trình đầu tiên' }
+        { value: 'ITU-R M.1677', label: 'Chuẩn tín hiệu Morse' },
+        { value: 'Ed25519', label: 'Ký số kết quả thi LAN' },
+        { value: '100%', label: 'Offline, không cần internet' }
       ],
-      sub: './assets/images/project-song-trip.webp',
-      subAlt: 'Du khách đeo ba lô đứng trước hồ núi yên bình'
+      sub: './assets/images/project-sangmorse-app.webp',
+      subAlt: 'Màn hình luyện nghe Morse thật của Sangmorse',
+      links: [
+        { label: 'Xem website', href: 'https://gnasvalluk.github.io/Sangmorse/' },
+        { label: 'Mã nguồn GitHub', href: 'https://github.com/GnasValluk/Sangmorse' }
+      ]
     },
-    hat: {
+    shieldgate: {
       no: '04',
-      kind: 'Thời trang bền vững · Brand & Web',
-      year: '2023',
-      title: 'Hạt',
-      subtitle: '— thời trang chậm, sống bền lâu',
-      lede: 'Thương hiệu thời trang tái chế từ vải tồn: cần một diện mạo đủ ấm và đủ sang để khách không còn nghĩ đây là “đồ cũ”, mà là “đồ có câu chuyện”.',
+      kind: 'Windows · Tiện ích bảo mật',
+      year: '2026',
+      title: 'ShieldGate',
+      subtitle: '— lá chắn USB cho Windows',
+      lede: 'ShieldGate là công cụ bảo vệ USB di động cho Windows: quét thiết bị cắm ngoài, dọn dấu vết virus shortcut, sửa lỗi và theo dõi thiết bị — không cần cài đặt hay kết nối mạng.',
       meta: [
-        { label: 'Vai trò', value: 'Brand Designer & Web Art Director' },
-        { label: 'Team', value: '2 designers · 1 copywriter · 3 engineers' },
-        { label: 'Thời gian', value: '9 tuần' },
-        { label: 'Công cụ', value: 'Figma, Illustrator, Webflow, Notion' }
+        { label: 'Vai trò', value: 'Tác giả & người phát triển' },
+        { label: 'Nền tảng', value: 'Windows 7+' },
+        { label: 'Công nghệ', value: 'C# · bản 3.3.1' },
+        { label: 'Giấy phép', value: 'MIT · 694 KB' }
       ],
-      cover: './assets/images/project-hat.webp',
-      coverAlt: 'Những chiếc áo màu be, nâu, kem treo trên giá gỗ của thương hiệu Hạt',
-      challenge: 'Hạt muốn khách hiểu giá trị của vải tái chế và trả giá công bằng cho người thợ, nhưng website chỉ có vài dòng giới thiệu chung chung. Tỉ lệ khách quay lại thấp, đơn hàng phụ thuộc gần như hoàn toàn vào mạng xã hội.',
+      cover: './assets/images/project-shieldgate-wide.webp',
+      coverAlt: 'Ảnh chụp trang web chính thức của ShieldGate',
+      challenge: 'Môi trường cắm nhiều loại USB rất dễ lây virus shortcut và làm hỏng ổ đĩa, trong khi phần mềm diệt virus cài đặt nặng nề, cần mạng và can thiệp sâu vào hệ thống.',
       steps: [
-        'Định vị “thời trang chậm, sống bền lâu”; xây giọng điệu thương hiệu mộc mạc, chân thành và bảng màu đất — xanh rêu.',
-        'Thiết kế bao bì giấy tái chế, thẻ sản phẩm ghi rõ nguồn gốc từng mảnh vải và hướng dẫn bảo quản.',
-        'Làm website với câu chuyện từng bộ sưu tập, bộ lọc theo chất liệu và luồng đặt hàng gọn nhẹ, minh bạch chi phí.'
+        'Viết công cụ C# dạng portable: một tệp chạy ngay, không cần installer hay driver.',
+        'Tự động quét thiết bị lưu động, xoá dấu vết shortcut virus và sửa lỗi ổ đĩa.',
+        'Theo dõi các thiết bị đã cắm, hoạt động hoàn toàn offline với 0 telemetry.'
       ],
       results: [
-        { value: '+47%', label: 'Doanh thu online sau 6 tháng' },
-        { value: '68%', label: 'Đơn hàng đến từ khách quay lại' },
-        { value: '100%', label: 'Bao bì chuyển sang giấy tái chế' }
+        { value: '4★', label: 'Sao trên GitHub' },
+        { value: '694 KB', label: 'Một tệp, không cần cài đặt' },
+        { value: '0', label: 'Telemetry — hoàn toàn offline' }
       ],
-      sub: './assets/images/project-hat-shop.webp',
-      subAlt: 'Các mẫu áo màu xanh rêu treo trên móc gỗ'
+      sub: './assets/images/project-shieldgate-app.webp',
+      subAlt: 'Giao diện bảo vệ USB thật của ShieldGate',
+      links: [
+        { label: 'Xem website', href: 'https://shieldgate-cyan.vercel.app/en' },
+        { label: 'Mã nguồn GitHub', href: 'https://github.com/GnasValluk/shieldgate' }
+      ]
+    },
+    guard: {
+      no: '05',
+      kind: 'Quân đội · Phần mềm nội bộ',
+      year: '2025',
+      title: 'Lịch Gác Cổng',
+      subtitle: '— rõ người, rõ ca',
+      lede: 'Phần mềm nội bộ giúp quản lý và sắp xếp lịch gác cổng cho lữ đoàn — số hoá danh sách, chia ca gọn gàng và dễ điều chỉnh khi có thay đổi.',
+      meta: [
+        { label: 'Vai trò', value: 'Tác giả & người phát triển' },
+        { label: 'Bối cảnh', value: 'Phục vụ tại ngũ' },
+        { label: 'Thời gian', value: '2025' },
+        { label: 'Trạng thái', value: 'Đang dùng nội bộ' }
+      ],
+      cover: './assets/images/project-guard-wide.webp',
+      coverAlt: 'Nền đỏ với Quốc huy Việt Nam và hoạ tiết lịch — bìa dự án Lịch Gác Cổng',
+      challenge: 'Lịch gác cổng của đơn vị được sắp xếp thủ công, dễ trùng ca và khó theo dõi khi có người thay đổi hoặc đổi ca đột xuất.',
+      steps: [
+        'Số hoá danh sách cán bộ, chiến sĩ và các vị trí ca gác.',
+        'Hỗ trợ xếp lịch và chia ca theo quy tắc, theo dõi gọn gàng theo tuần.',
+        'Cho phép điều chỉnh nhanh khi có thay đổi mà vẫn giữ lịch rõ ràng.'
+      ],
+      results: [
+        { value: 'Nội bộ', label: 'Phần mềm dùng trong lữ đoàn' },
+        { value: '2025', label: 'Triển khai trong thời gian tại ngũ' },
+        { value: 'Gọn', label: 'Xếp lịch, chia ca, điều chỉnh dễ' }
+      ],
+      sub: './assets/images/project-guard-detail.webp',
+      subAlt: 'Quốc huy Việt Nam trên nền đỏ với hoạ tiết lịch',
+      cta: 'Phần mềm nội bộ — muốn nghe kể kỹ hơn? Nhắn cho tôi nhé!'
+    },
+    easycapture: {
+      no: '06',
+      kind: 'Windows · Ghi màn hình & Livestream',
+      year: '2026',
+      title: 'EasyCapture',
+      subtitle: '— quay màn hình & livestream',
+      lede: 'EasyCapture là phần mềm ghi màn hình, cửa sổ, âm thanh ứng dụng và livestream cho Windows — dựng cảnh nhiều lớp, xuất H.264 + AAC, chạy gọn trong một tệp .exe.',
+      meta: [
+        { label: 'Vai trò', value: 'Tác giả & người phát triển' },
+        { label: 'Nền tảng', value: 'Windows 10/11' },
+        { label: 'Công nghệ', value: 'C++ · bản 1.5.0' },
+        { label: 'Giấy phép', value: 'Apache-2.0' }
+      ],
+      cover: './assets/images/project-easycapture-wide.webp',
+      coverAlt: 'Ảnh chụp trang web chính thức của EasyCapture',
+      challenge: 'Quay màn hình và livestream thường cần phần mềm nặng, nhiều bước cài đặt, watermark hoặc giới hạn chất lượng — trong khi nhu cầu chỉ là mở lên, chọn cảnh và quay.',
+      steps: [
+        'Viết lõi ghi hình C++ cho Windows: ghi màn hình, cửa sổ và âm thanh ứng dụng ở 1080p60, mã hoá H.264 + AAC.',
+        'Xây trình dựng cảnh với 8 lớp trong một cảnh: màn hình, camera, ảnh, chữ, âm thanh…',
+        'Tích hợp phát trực tiếp lên YouTube/Twitch, đóng gói một tệp .exe, 0 watermark.'
+      ],
+      results: [
+        { value: '1080p60', label: 'Ghi màn hình, cửa sổ, âm thanh app' },
+        { value: '1 tệp .exe', label: 'Không watermark, không cần cài đặt' },
+        { value: '8 lớp', label: 'Dựng cảnh trong một cảnh quay' }
+      ],
+      sub: './assets/images/project-easycapture-app.webp',
+      subAlt: 'Giao diện dựng cảnh thật của EasyCapture',
+      links: [
+        { label: 'Xem website', href: 'https://gnasvalluk.github.io/EasyCapture/' },
+        { label: 'Mã nguồn GitHub', href: 'https://github.com/GnasValluk/EasyCapture' }
+      ]
     }
   };
 
@@ -143,6 +219,13 @@
     const results = project.results
       .map((item) => `<li><strong>${item.value}</strong><span>${item.label}</span></li>`)
       .join('');
+    const links = (project.links || [])
+      .map(
+        (link) =>
+          `<a class="btn btn--violet" href="${link.href}" target="_blank" rel="noopener noreferrer"><span>${link.label}</span>${icon('icon-arrow-ur')}</a>`
+      )
+      .join('');
+    const ctaNote = project.cta || 'Xem sản phẩm trực tiếp, hoặc nhắn cho tôi để nghe thêm “hậu trường”!';
 
     return `
       <div class="pd__top">
@@ -153,12 +236,12 @@
       <p class="pd__lede">${project.lede}</p>
       <div class="pd__meta">${meta}</div>
       <figure class="pd__cover">
-        <img src="${project.cover}" alt="${project.coverAlt}" width="1400" height="1050" decoding="async">
+        <img src="${project.wide || project.cover}" alt="${project.coverAlt}" width="1400" height="735" decoding="async">
       </figure>
       <div class="pd__grid">
         <div class="pd__main">
           <section>
-            <h3>Thách thức</h3>
+            <h3>Vấn đề</h3>
             <p>${project.challenge}</p>
           </section>
           <section>
@@ -177,10 +260,13 @@
         </aside>
       </div>
       <div class="pd__cta">
-        <p>Muốn nghe kể kỹ hơn? Tôi có cả “hậu trường”!</p>
-        <a class="btn btn--ink" href="#lien-he" data-dialog-close-link>
-          <span>Nhắn cho tôi</span>${icon('icon-arrow-ur')}
-        </a>
+        <p>${ctaNote}</p>
+        <div class="pd__actions">
+          ${links}
+          <a class="btn btn--ink" href="#lien-he" data-dialog-close-link>
+            <span>Nhắn cho tôi</span>${icon('icon-arrow-ur')}
+          </a>
+        </div>
       </div>
     `;
   }
@@ -645,7 +731,7 @@
         `Vị trí / nội dung: ${role}`
       ].join('\n');
 
-      const mailto = `mailto:hello@sangpham.design?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailto = `mailto:phamduysang.work210@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
       if (formStatus) {
         formStatus.classList.add('is-success');

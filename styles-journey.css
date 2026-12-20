@@ -527,6 +527,44 @@
   height: 15px;
 }
 
+.voice__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-bottom: 18px;
+  padding: 6px 13px 7px;
+  border: 1.5px solid rgba(17, 26, 43, 0.2);
+  border-radius: 999px;
+  background: rgba(217, 240, 90, 0.6);
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.voice__tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.voice:nth-of-type(3) .voice__tag {
+  background: rgba(17, 26, 43, 0.07);
+}
+
+.voice--ink .voice__tag {
+  border-color: rgba(234, 240, 235, 0.28);
+  background: rgba(217, 240, 90, 0.14);
+  color: var(--lime);
+}
+
 .voice blockquote {
   margin-bottom: 24px;
   font-family: var(--font-display);

@@ -221,7 +221,7 @@
 
 .about-photo img {
   width: 100%;
-  aspect-ratio: 1000 / 1100;
+  aspect-ratio: 10 / 7;
   object-fit: cover;
 }
 
@@ -452,6 +452,8 @@
 .project--b { grid-column: span 5; margin-top: clamp(36px, 6vw, 92px); }
 .project--c { grid-column: span 5; }
 .project--d { grid-column: span 7; margin-top: clamp(16px, 3vw, 48px); }
+.project--e { grid-column: span 7; margin-top: clamp(16px, 3vw, 48px); }
+.project--f { grid-column: span 5; margin-top: clamp(36px, 6vw, 92px); }
 
 .project__frame {
   position: relative;
@@ -471,8 +473,6 @@
   background: var(--cream-2);
 }
 
-.project--b .project__media { aspect-ratio: 4 / 4.2; }
-.project--c .project__media { aspect-ratio: 4 / 4.1; }
 
 .project__media img {
   width: 100%;

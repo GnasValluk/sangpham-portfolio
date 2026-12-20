@@ -330,6 +330,22 @@ html.modal-open {
   transform: rotate(-1.4deg);
 }
 
+.pd__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.pd__actions .btn {
+  white-space: nowrap;
+}
+
+.pd__actions .btn--ink {
+  background: var(--ink);
+  color: var(--cream);
+}
+
 /* ---------- Toast + back to top ---------- */
 .to-top {
   position: fixed;

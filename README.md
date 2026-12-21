@@ -47,7 +47,9 @@ sangpham_landingpage/
    │  └─ fonts.css
    └─ images/
       ├─ portrait-sang.webp              # Ảnh chân dung thật trong polaroid hero (768×768)
-      ├─ project-qrgate.webp / -wide / -detail     # QR Doanh Trại — bìa đỏ + Quốc huy (1400×1050 / 1400×735 / 1000×700)
+      ├─ project-qrgate.webp / -wide / -detail     # Hệ thống quản lý ra vào doanh trại bằng mã QR — bìa đỏ + Quốc huy (1400×1050 / 1400×735 / 1000×700)
+      ├─ certificate-qrgate.webp          # Giấy chứng nhận sáng kiến (đã làm nhoè thông tin đơn vị, mộc đỏ, người ký; 1440×1018)
+      ├─ collab-pixel-survivors.webp / -1 / -2    # Ảnh thật từ Steam cho Pixel Survivors: Roguelike (1400×452 + 2 ảnh 1280×720)
       ├─ project-sparkdrop.webp / -wide / -app     # SparkDrop — ảnh thật từ website + app
       ├─ project-sangmorse.webp / -wide / -app     # Sangmorse — ảnh thật từ website + app
       ├─ project-shieldgate.webp / -wide / -app    # ShieldGate — ảnh thật từ website + app
@@ -116,9 +118,10 @@ Không phụ thuộc Google Fonts/CDN — trang chạy được offline, không 
 | Header | Sticky, đổi nền khi cuộn (`.is-scrolled`), thanh tiến trình cuộn đầu trang, highlight mục đang xem bằng `aria-current` |
 | Menu di động | Mở/đóng, khoá cuộn nền, đóng khi chọn link hoặc nhấn `Esc`, tự đóng khi lên màn hình lớn |
 | Hero | Parallax nhẹ theo chuột (chỉ khi `pointer: fine`), nghiêng collage giấy, vòng chữ quanh tem “Open to work” xoay (chữ ký “Sang” ở giữa đứng yên), chữ hiện theo nhịp |
-| Reveal | Các phần tử `[data-reveal]` hiện dần khi cuộn tới, đường `.draw` tự vẽ, 4 số liệu ở About đếm lên (8 tháng · 5+ · 1 · 3) |
+| Reveal | Các phần tử `[data-reveal]` hiện dần khi cuộn tới, đường `.draw` tự vẽ, 4 số liệu ở About đếm lên (6 dự án · 5+ · 1 · 3) |
 | Dự án | 6 dự án thật, lọc theo **Tất cả (06) / Mobile (02) / Web & Desktop (04) / Quân đội (02)**; dự án lẻ cuối hàng tự trải rộng (`.project--feature`) |
-| Case study | Bấm thẻ dự án → mở `<dialog>` với mô tả, 4 thông tin meta, vấn đề, 3 bước thực hiện, 3 kết quả, ảnh phụ thật; dự án mã nguồn mở có thêm nút **Xem website** / **Mã nguồn GitHub** (`.pd__actions`), cùng nút “Nhắn cho tôi” đóng dialog và cuộn tới `#lien-he` |
+| Case study | Bấm thẻ dự án → mở `<dialog>` với mô tả, 4 thông tin meta, vấn đề, 3 bước thực hiện, 3 kết quả, ảnh phụ thật; riêng dự án QR có thêm ảnh **giấy chứng nhận sáng kiến** (`.pd__cert`, đã làm nhoè thông tin đơn vị/mộc đỏ/người ký); dự án mã nguồn mở có thêm nút **Xem website** / **Mã nguồn GitHub** (`.pd__actions`), cùng nút “Nhắn cho tôi” đóng dialog và cuộn tới `#lien-he` |
+| Hợp tác game | Khối `.collab` giới thiệu **Pixel Survivors: Roguelike** kèm ảnh thật từ Steam (banner + 2 ảnh chụp màn hình), nút mở trang Steam |
 | Liên hệ | Nút **Copy** email (có toast + đổi nhãn “Đã copy!”), link `tel:`, social links (GitHub, Facebook, Threads), form kiểm tra hợp lệ rồi soạn email qua `mailto:` |
 | Khác | Đồng hồ giờ TP.HCM ở footer (cập nhật mỗi phút), nút “Về đầu trang” |
 
@@ -136,9 +139,10 @@ Toàn bộ nội dung trang hiện là thông tin thật của **Phạm Duy Sang
 | **Social** | GitHub `https://github.com/GnasValluk` · Facebook `https://www.facebook.com/IShino.Avery/` · Threads `https://www.threads.com/@gnasvalluk` | `.socials` trong `#lien-he` |
 | **Ảnh chân dung** | Ảnh thật (768×768), `portrait-sang.webp` | Hero polaroid, CV PDF |
 | **Ảnh dự án** | 6 dự án: 4 dự án mã nguồn mở dùng ảnh chụp thật từ website + app; 2 phần mềm quân đội dùng bìa nền đỏ + hoạ tiết + Quốc huy (nguồn Wikimedia Commons), không chữ | `assets/images/project-*.webp` |
-| **6 dự án** | `qrgate` (QR Doanh Trại) · `sparkdrop` (SparkDrop) · `sangmorse` (Sangmorse) · `shieldgate` (ShieldGate) · `guard` (Lịch Gác Cổng) · `easycapture` (EasyCapture) | `#work-grid` (index.html) + `PROJECTS` (script.js) |
-| **Ghi nhận** | Sáng kiến QR Doanh Trại được đơn vị chứng nhận · 5+ sáng kiến & công cụ trong quân ngũ · 8 tháng phát triển mobile app cho dịch vụ CRM | `#ghi-nhan` |
-| **Timeline & học vấn** | 2024–2026 quân ngũ & phần mềm nội bộ · 2023–2024 Mobile App Developer (CRM) · 2021–2023 Cử nhân CNTT (Cao đẳng CTIM) · 2025–2026 Sơ cấp Báo vụ (Trường Quân sự Quân khu 9) · Tiếng Anh trung cấp | `#kinh-nghiem` |
+| **6 dự án** | `qrgate` (Hệ thống quản lý ra vào doanh trại bằng mã QR) · `sparkdrop` (SparkDrop) · `sangmorse` (Sangmorse) · `shieldgate` (ShieldGate) · `guard` (Lịch Gác Cổng) · `easycapture` (EasyCapture) | `#work-grid` (index.html) + `PROJECTS` (script.js) |
+| **Hợp tác game** | Pixel Survivors: Roguelike — hỗ trợ một phần thiết kế nhân vật & gameplay (không phải người làm chính); ảnh thật từ Steam | `.collab` trong `#du-an` |
+| **Ghi nhận** | 3 nhận xét: Đinh Văn Xương (Sỹ quan Quân đội) & Huỳnh Văn Bằng (nhân viên in ấn) về ShieldGate; Trần Ngọc Duy về thời gian thực tập tại Long Phát · Giấy chứng nhận sáng kiến Hệ thống quản lý ra vào doanh trại bằng mã QR (22/10/2026, ảnh đã làm nhoè) · Bài đăng ngắn “Mobile SEC — bảo mật di động trong thời đại AI” | `#ghi-nhan` |
+| **Timeline & học vấn** | 2024–2026 quân ngũ & phần mềm nội bộ · 2023–2024 Thực tập sinh Mobile App Developer (dịch vụ CRM, Công ty TNHH Phát triển Phần mềm Long Phát) · 2021–2023 Cử nhân CNTT (Cao đẳng CTIM; học hai chuyên ngành CNTT & Đồ hoạ – In ấn) · 2025–2026 Sơ cấp Báo vụ (Trường Quân sự Quân khu 9) · Tiếng Anh trung cấp | `#kinh-nghiem` |
 | **CV PDF** | `assets/Sang-Pham-CV.pdf` — 1 trang A4, nội dung thật (2026) | 4 link `href` trong `index.html` |
 | **Ảnh OG** | `assets/images/og-image.jpg` — chụp từ hero thật (1280×672) | `<meta property="og:image">` |
 
@@ -172,8 +176,8 @@ Nếu muốn nhận tin nhắn trực tiếp (không phụ thuộc ứng dụng 
 
 ## 7. Kiểm thử đã chạy
 
-- **Desktop (1440×900):** không lỗi console, không request lỗi, không tràn ngang, ảnh dự án tải đủ (không ảnh vỡ), 4 bộ lọc đúng (06 / 02 mobile / 04 web & desktop / 02 quân đội), cả 6 dialog mở đúng với ảnh `1400×735` + `1000×700`, link website/GitHub đúng, Copy email + toast, social links đúng, nút “Về đầu trang”.
-- **Mobile (390×844, touch):** không tràn ngang, menu di động cập nhật mục “05 Ghi nhận”, tap link cuộn tới `#ghi-nhan`, dialog vừa màn hình.
+- **Desktop (1440×900):** không lỗi console, không request lỗi, không tràn ngang, ảnh tải đủ (không ảnh vỡ — gồm 3 ảnh Steam và giấy chứng nhận), 4 bộ lọc đúng (06 / 02 mobile / 04 web & desktop / 02 quân đội), dialog QR mở đúng tên/vai trò mới và có ảnh giấy chứng nhận đã làm nhoè, nút “Xem chi tiết dự án” trong mục Ghi nhận cũng mở dialog, Copy email + toast, social links đúng, nút “Về đầu trang”.
+- **Mobile (390×844, touch):** không tràn ngang, khối hợp tác game (ảnh + nút Steam) và mục Ghi nhận (3 nhận xét, giấy chứng nhận, bài Mobile SEC) hiển thị gọn, dialog vừa màn hình và ảnh chứng nhận tải được, menu di động cập nhật mục “05 Ghi nhận”.
 - **Reduced motion:** mọi nội dung hiện ngay, số liệu hiển thị đúng giá trị cuối, không chạy hiệu ứng.
 - **Bản build (`npm run build` → `dist/`):** đã kiểm tra qua `vite preview`; ngoài các file được Vite bundle, plugin trong `vite.config.js` copy nguyên `assets/` (ảnh, font, CV PDF) và `script.js` vào `dist/`.
 - **CV PDF:** `assets/Sang-Pham-CV.pdf` — 1 trang A4, đã render kiểm tra bằng trình duyệt (không tràn trang).

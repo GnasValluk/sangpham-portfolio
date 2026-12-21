@@ -17,19 +17,19 @@
   const PROJECTS = {
     qrgate: {
       no: '01',
-      kind: 'Quân đội · Phần mềm nội bộ',
-      year: '2025',
-      title: 'QR Doanh Trại',
-      subtitle: '— quản lý ra vào bằng mã QR',
-      lede: 'Trong thời gian phục vụ tại ngũ, tôi phát triển phần mềm quản lý ra vào doanh trại bằng mã QR — một sáng kiến được đơn vị chứng nhận và đang phục vụ nội bộ.',
+      kind: 'Quân đội · Sáng kiến được chứng nhận',
+      year: '2026',
+      title: 'Hệ thống quản lý ra vào doanh trại bằng mã QR',
+      subtitle: '— đồng tác giả sáng kiến',
+      lede: 'Trong thời gian phục vụ tại ngũ, tôi là đồng tác giả sáng kiến “Hệ thống quản lý ra vào doanh trại bằng mã QR” — phần mềm nội bộ giúp quản lý lượt ra vào bằng mã QR, được đơn vị chứng nhận ngày 22/10/2026 và đang phục vụ nội bộ.',
       meta: [
-        { label: 'Vai trò', value: 'Tác giả & người phát triển' },
+        { label: 'Vai trò', value: 'Đồng tác giả sáng kiến' },
         { label: 'Bối cảnh', value: 'Phục vụ tại ngũ' },
-        { label: 'Thời gian', value: '2025' },
+        { label: 'Thời gian', value: 'Chứng nhận 22/10/2026' },
         { label: 'Trạng thái', value: 'Đang dùng nội bộ' }
       ],
       cover: './assets/images/project-qrgate-wide.webp',
-      coverAlt: 'Nền đỏ với Quốc huy Việt Nam và hoạ tiết mã QR — bìa dự án QR Doanh Trại',
+      coverAlt: 'Nền đỏ với Quốc huy Việt Nam và hoạ tiết mã QR — bìa dự án Hệ thống quản lý ra vào doanh trại bằng mã QR',
       challenge: 'Việc ra vào doanh trại hằng ngày cần được ghi nhận rõ ràng, nhanh và tra cứu được, nhưng cách ghi chép thủ công dễ sót, khó tổng hợp và mất thời gian.',
       steps: [
         'Thiết kế luồng xác thực bằng mã QR cho từng lượt vào – ra, không cần ghi chép tay.',
@@ -37,10 +37,17 @@
         'Tối ưu thao tác gọn gàng để dùng thuận tiện trong môi trường công tác nội bộ.'
       ],
       results: [
-        { value: '01', label: 'Chứng nhận sáng kiến cấp đơn vị' },
+        { value: '22/10/2026', label: 'Chứng nhận sáng kiến cấp đơn vị' },
         { value: 'QR', label: 'Xác thực lượt vào – ra' },
         { value: 'Nội bộ', label: 'Đang sử dụng, không công khai mã nguồn' }
       ],
+      certificate: {
+        src: './assets/images/certificate-qrgate.webp',
+        alt: 'Giấy chứng nhận sáng kiến ghi tên Trung sỹ Phạm Duy Sang là đồng tác giả sáng kiến: Hệ thống quản lý ra vào doanh trại bằng mã QR, ngày 22/10/2026; thông tin đơn vị, mộc đỏ và người ký đã được làm nhoè',
+        width: 1440,
+        height: 1018,
+        caption: 'Giấy chứng nhận sáng kiến (22/10/2026) — ảnh đã làm nhoè thông tin đơn vị, mộc đỏ và người ký.'
+      },
       sub: './assets/images/project-qrgate-detail.webp',
       subAlt: 'Quốc huy Việt Nam trên nền đỏ với hoạ tiết mã QR',
       cta: 'Phần mềm nội bộ — muốn nghe kể kỹ hơn? Nhắn cho tôi nhé!'
@@ -226,6 +233,13 @@
       )
       .join('');
     const ctaNote = project.cta || 'Xem sản phẩm trực tiếp, hoặc nhắn cho tôi để nghe thêm “hậu trường”!';
+    const certificate = project.certificate
+      ? `
+      <figure class="pd__cert">
+        <img src="${project.certificate.src}" alt="${project.certificate.alt}" width="${project.certificate.width || 1440}" height="${project.certificate.height || 1018}" loading="lazy" decoding="async">
+        <figcaption>${project.certificate.caption}</figcaption>
+      </figure>`
+      : '';
 
     return `
       <div class="pd__top">
@@ -237,7 +251,7 @@
       <div class="pd__meta">${meta}</div>
       <figure class="pd__cover">
         <img src="${project.wide || project.cover}" alt="${project.coverAlt}" width="1400" height="735" decoding="async">
-      </figure>
+      </figure>${certificate}
       <div class="pd__grid">
         <div class="pd__main">
           <section>

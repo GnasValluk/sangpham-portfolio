@@ -727,14 +727,34 @@
 
 /* Ghi chú hợp tác (game trên Steam) */
 .collab {
+  display: block;
+  max-width: 980px;
+  margin: clamp(34px, 4.4vw, 54px) auto 0;
+  padding: clamp(20px, 2.6vw, 28px);
+  color: var(--ink);
+  --rot: -0.6deg;
+}
+
+.collab__media {
+  margin: 0;
+  overflow: hidden;
+  background: var(--ink);
+  clip-path: polygon(0.4% 2%, 18% 0, 39% 1%, 61% 0, 82% 1%, 99.6% 0.3%, 100% 32%, 99.5% 66%, 100% 98.6%, 80% 100%, 58% 99%, 35% 100%, 14% 99%, 0.3% 99.6%, 0.7% 65%, 0 34%);
+}
+
+.collab__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1400 / 452;
+  object-fit: cover;
+}
+
+.collab__row {
   display: flex;
   align-items: center;
   gap: clamp(18px, 2.6vw, 30px);
-  max-width: 980px;
-  margin: clamp(34px, 4.4vw, 54px) auto 0;
-  padding: clamp(24px, 3vw, 32px) clamp(24px, 3vw, 36px);
-  color: var(--ink);
-  --rot: -0.6deg;
+  margin-top: clamp(18px, 2.4vw, 24px);
 }
 
 .collab__badge {
@@ -788,8 +808,43 @@
   flex: none;
 }
 
+.collab__shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 16px);
+  margin-top: clamp(14px, 2vw, 20px);
+}
+
+.collab__shots figure {
+  margin: 0;
+  overflow: hidden;
+  background: var(--ink);
+  clip-path: polygon(0.8% 3%, 24% 0.4%, 50% 1.8%, 76% 0.2%, 99.4% 1.6%, 100% 34%, 99.2% 68%, 100% 97.6%, 74% 100%, 48% 98.4%, 22% 100%, 0.5% 98.6%, 0.9% 64%, 0.2% 32%);
+}
+
+.collab__shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.collab__shots figure:hover img {
+  transform: scale(1.04);
+}
+
+.collab__source {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
 @media (max-width: 820px) {
-  .collab {
+  .collab__row {
     flex-wrap: wrap;
   }
 

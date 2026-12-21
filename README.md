@@ -144,7 +144,7 @@ Toàn bộ nội dung trang hiện là thông tin thật của **Phạm Duy Sang
 | **Hợp tác game** | Pixel Survivors: Roguelike — hỗ trợ một phần thiết kế nhân vật & gameplay (không phải người làm chính); ảnh thật từ Steam | `.collab` trong `#du-an` |
 | **Ghi nhận** | 3 nhận xét: Đinh Văn Xương (Sỹ quan Quân đội) về Hệ thống quản lý ra vào doanh trại bằng mã QR; Huỳnh Văn Bằng (nhân viên in ấn) về ShieldGate; Trần Ngọc Duy về thời gian thực tập tại Long Phát · Giấy chứng nhận sáng kiến Hệ thống quản lý ra vào doanh trại bằng mã QR (22/10/2026, ảnh mặt trước &amp; mặt sau đã làm nhoè) · Bài đăng ngắn “Mobile SEC — bảo mật di động trong thời đại AI” | `#ghi-nhan` |
 | **Timeline & học vấn** | 2024–2026 quân ngũ & phần mềm nội bộ · 2023–2024 Thực tập sinh Mobile App Developer (dịch vụ CRM, Công ty TNHH Phát triển Phần mềm Long Phát) · 2021–2023 Cử nhân CNTT (Cao đẳng CTIM; học hai chuyên ngành CNTT & Đồ hoạ – In ấn) · 2025–2026 Sơ cấp Báo vụ (Trường Quân sự Quân khu 9) · Tiếng Anh trung cấp | `#kinh-nghiem` |
-| **CV PDF** | `assets/Sang-Pham-CV.pdf` — 1 trang A4, nội dung thật (2026) | 4 link `href` trong `index.html` |
+| **CV PDF** | `assets/Sang-Pham-CV.pdf` — 1 trang A4, nội dung thật (2026) | Các link `href` trong `index.html`: nút **Xem CV** (mở PDF trong tab mới, không tải) + nút **Tải CV** (`download`) ở header, hero, menu di động và cuối timeline |
 | **Ảnh OG** | `assets/images/og-image.jpg` — chụp từ hero thật (1280×672) | `<meta property="og:image">` |
 
 Ghi chú: `THONG-TIN-CA-NHAN.md` và `thong-tin-*.json` là file cá nhân, đã nằm trong `.gitignore`.

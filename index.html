@@ -60,6 +60,7 @@
       <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
       <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
       <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
       <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
       <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
       <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></symbol>
@@ -95,10 +96,16 @@
       </nav>
 
       <div class="site-header__actions">
-        <a class="btn btn--ink btn--sm header__cv" href="./assets/Sang-Pham-CV.pdf" download>
-          <span>Tải CV</span>
-          <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
-        </a>
+        <div class="header__cv">
+          <a class="btn btn--outline btn--sm" href="./assets/Sang-Pham-CV.pdf" target="_blank" rel="noopener">
+            <span>Xem CV</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-eye"/></svg>
+          </a>
+          <a class="btn btn--ink btn--sm" href="./assets/Sang-Pham-CV.pdf" download>
+            <span>Tải CV</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
+          </a>
+        </div>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Mở menu">
           <span class="nav-toggle__label">Menu</span>
           <span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i></span>
@@ -128,6 +135,7 @@
     </nav>
     <div class="mobile-menu__foot">
       <a class="mobile-menu__mail" href="mailto:phamduysang.work210@gmail.com">phamduysang.work210@gmail.com</a>
+      <a class="btn btn--outline" href="./assets/Sang-Pham-CV.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-eye"/></svg><span>Xem CV (PDF)</span></a>
       <a class="btn btn--ink" href="./assets/Sang-Pham-CV.pdf" download><span>Tải CV (PDF)</span><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a>
       <p class="script">Hẹn gặp bạn trong hộp thư!</p>
     </div>
@@ -176,6 +184,10 @@
             <a class="btn btn--ink btn--lg" href="#du-an">
               <span>Xem dự án của tôi</span>
               <svg class="icon" aria-hidden="true"><use href="#icon-arrow-ur"/></svg>
+            </a>
+            <a class="btn-text" href="./assets/Sang-Pham-CV.pdf" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#icon-eye"/></svg>
+              <span>Xem CV (PDF)</span>
             </a>
             <a class="btn-text" href="./assets/Sang-Pham-CV.pdf" download>
               <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
@@ -584,6 +596,10 @@
               </li>
             </ol>
             <div class="timeline__foot">
+              <a class="btn btn--cream" href="./assets/Sang-Pham-CV.pdf" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#icon-eye"/></svg>
+                <span>Xem CV (PDF)</span>
+              </a>
               <a class="btn btn--violet" href="./assets/Sang-Pham-CV.pdf" download>
                 <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
                 <span>Tải CV đầy đủ (PDF)</span>

@@ -760,71 +760,313 @@
   display: inline-flex;
 }
 
-/* Bài đăng ngắn: Mobile SEC */
-.postcard {
-  max-width: 860px;
-  margin: clamp(34px, 4vw, 48px) auto 0;
-  padding: clamp(28px, 3.2vw, 42px) clamp(24px, 3.4vw, 46px);
+/* Mobile SEC & các mảng đang theo đuổi (dải giấy than) */
+.focus {
+  padding-block: clamp(104px, 12vw, 156px);
   color: var(--cream);
-  --rot: 0.4deg;
 }
 
-.postcard::before {
-  background-color: #152134;
+.focus::before {
+  background-color: #0e1728;
   background-image: url("./assets/images/grain.png"),
-    radial-gradient(420px 280px at 100% 0%, rgba(138, 112, 255, 0.36), transparent 70%),
-    radial-gradient(360px 240px at 0% 100%, rgba(10, 118, 110, 0.34), transparent 70%);
-  filter: var(--tear) drop-shadow(0 26px 30px rgba(17, 26, 43, 0.26));
+    radial-gradient(820px 460px at 88% 4%, rgba(138, 112, 255, 0.28), transparent 64%),
+    radial-gradient(720px 480px at 4% 96%, rgba(10, 118, 110, 0.32), transparent 62%);
 }
 
-.postcard__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin-bottom: 4px;
+.focus__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.72fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 72px);
+  margin-bottom: clamp(40px, 5vw, 64px);
 }
 
-.postcard .voice__tag {
-  margin-bottom: 6px;
-  border-color: rgba(234, 240, 235, 0.28);
-  background: rgba(217, 240, 90, 0.14);
-  color: var(--lime);
+.focus__title {
+  color: var(--cream);
 }
 
-.postcard__script {
+.focus__title .em-scribble {
   color: var(--violet-light);
-  font-size: 1.5rem;
-  line-height: 1;
-  transform: rotate(-2deg);
 }
 
-.postcard__title {
-  margin-bottom: 14px;
+.focus__title .scribble path {
+  stroke: var(--lime);
+}
+
+.focus .section-title .hl {
+  margin-left: 0.12em;
+  color: var(--ink);
+}
+
+.focus__lead-wrap {
+  padding-bottom: 0.35rem;
+}
+
+.focus__lead {
+  max-width: 30rem;
+  color: rgba(234, 240, 235, 0.8);
+  font-size: 1.02rem;
+  line-height: 1.74;
+}
+
+.focus__lead strong {
+  color: var(--lime);
+  font-weight: 600;
+}
+
+.focus__note {
+  margin-top: 16px;
+  color: var(--violet-light);
+  transform: rotate(-2.5deg);
+}
+
+.focus__note svg {
+  width: 40px;
+  height: 30px;
+}
+
+.focus__note svg path {
+  fill: none;
+  stroke: var(--violet-light);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.focus__banner {
+  max-width: 1020px;
+  margin: 0 auto clamp(48px, 5.5vw, 72px);
+  padding: clamp(12px, 1.5vw, 18px) clamp(12px, 1.5vw, 18px) 12px;
+  color: var(--ink);
+}
+
+.focus__banner::before {
+  filter: var(--tear) drop-shadow(0 26px 34px rgba(3, 7, 14, 0.5));
+}
+
+.focus__banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1400 / 820;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.focus__banner figcaption {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.focus__banner figcaption .script {
+  color: var(--teal-deep);
+  font-size: 1.32rem;
+  line-height: 1;
+}
+
+.focus__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 2.8vw, 36px);
+  align-items: stretch;
+}
+
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 1.8vw, 24px) clamp(18px, 1.8vw, 24px) clamp(24px, 2vw, 28px);
+  color: var(--ink);
+  transition: transform 0.5s var(--ease);
+}
+
+.focus-card:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.focus-card::before {
+  filter: var(--tear) drop-shadow(0 24px 30px rgba(3, 7, 14, 0.45));
+}
+
+.focus-card__media {
+  margin: 0 0 18px;
+  overflow: hidden;
+  border: 2px solid rgba(17, 26, 43, 0.14);
+  background: #0e1728;
+  box-shadow: 0 16px 26px -20px rgba(17, 26, 43, 0.6);
+  transform: rotate(-1.2deg);
+}
+
+.focus-card:nth-of-type(2) .focus-card__media {
+  transform: rotate(1.2deg);
+}
+
+.focus-card__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 7;
+  object-fit: cover;
+}
+
+.focus-card__tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 5px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.focus-card h3 {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.24rem, 1.55vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.focus-card h3 span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+
+.focus-card p {
+  margin-bottom: 16px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.68;
+}
+
+.focus-card .tags {
+  margin-top: auto;
+}
+
+.focus__more {
+  margin-top: clamp(48px, 5.5vw, 72px);
+  padding-top: clamp(30px, 3.4vw, 42px);
+  border-top: 1.5px dashed rgba(234, 240, 235, 0.24);
+}
+
+.focus__more-title {
+  margin-bottom: clamp(22px, 2.6vw, 30px);
   color: var(--cream);
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
   font-weight: 600;
-  line-height: 1.16;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-.postcard p {
-  color: rgba(234, 240, 235, 0.82);
-  font-size: 0.95rem;
-  line-height: 1.76;
-}
-
-.postcard p + p {
-  margin-top: 12px;
-}
-
-.postcard p strong {
+.focus__more-title .script {
   color: var(--lime);
+  font-size: 1.3em;
   font-weight: 600;
 }
 
+.focus__areas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 30px);
+}
+
+.focus__areas li {
+  display: flex;
+  gap: 12px;
+}
+
+.focus__area-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  background: var(--violet);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  clip-path: polygon(4% 14%, 26% 3%, 50% 11%, 74% 3%, 96% 15%, 100% 86%, 76% 98%, 50% 90%, 26% 98%, 2% 88%);
+  transform: rotate(-3deg);
+}
+
+.focus__areas h4 {
+  margin-bottom: 6px;
+  color: var(--cream);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.focus__areas p {
+  color: rgba(234, 240, 235, 0.68);
+  font-size: 0.82rem;
+  line-height: 1.62;
+}
+
+.focus__principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 30px);
+  margin-top: clamp(34px, 4vw, 48px);
+}
+
+.focus__principles li {
+  padding: 18px 20px 18px 22px;
+  border-left: 3px solid var(--lime);
+  border-radius: 0 10px 10px 0;
+  background: rgba(234, 240, 235, 0.055);
+}
+
+.focus__principles .script {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--violet-light);
+  font-size: 1.28rem;
+  line-height: 1;
+}
+
+.focus__principles strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--lime);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.focus__principles p {
+  color: rgba(234, 240, 235, 0.72);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
 /* ---------- 4. Responsive cho Journey + Process + Voices ---------- */
+@media (max-width: 1080px) {
+  .focus__areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 980px) {
   .journey__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -888,6 +1130,24 @@
     max-width: 620px;
     gap: 26px;
   }
+
+  .focus__head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+
+  .focus__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .focus__principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
@@ -947,6 +1207,18 @@
 
   .award__back {
     width: 88%;
+  }
+
+  .focus__banner {
+    margin-bottom: 40px;
+  }
+
+  .focus__areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .focus-card {
+    padding: 18px 18px 22px;
   }
 }
 

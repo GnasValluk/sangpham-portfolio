@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820">
+  <defs>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="3" seed="8" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="roughSm" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032 0.046" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="drop" x="-40%" y="-30%" width="180%" height="170%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#04070d" flood-opacity="0.5"/>
+    </filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+    </filter>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.2" fill="#eaf0eb" opacity="0.15"/>
+    </pattern>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c2c48"/>
+      <stop offset="1" stop-color="#0b1322"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9f05a" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#8a70ff" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="820" fill="#111a2b"/>
+  <rect width="1400" height="820" fill="url(#dots)"/>
+
+  <!-- torn paper blobs -->
+  <path d="M-40 620 C60 560 210 600 320 560 C430 520 520 600 590 690 C650 770 600 850 480 860 L-40 860 Z" fill="#0a766e" filter="url(#rough)" opacity="0.94"/>
+  <path d="M1040 -30 C1120 40 1250 30 1330 100 C1420 180 1420 320 1360 380 C1260 420 1130 360 1080 260 C1040 170 1000 60 1040 -30 Z" fill="#8a70ff" filter="url(#rough)" opacity="0.9"/>
+  <path d="M-30 -30 C120 -10 210 20 270 90 C250 140 150 160 60 130 C10 110 -20 70 -30 -30 Z" fill="#d9f05a" filter="url(#rough)" opacity="0.92"/>
+
+  <circle cx="665" cy="430" r="338" fill="none" stroke="#eaf0eb" stroke-opacity="0.13" stroke-width="2.5" stroke-dasharray="4 16"/>
+  <circle cx="665" cy="430" r="410" fill="none" stroke="#eaf0eb" stroke-opacity="0.07" stroke-width="2" stroke-dasharray="2 22"/>
+
+  <!-- dotted connectors -->
+  <path d="M960 300 C900 320 866 348 832 384" fill="none" stroke="#eaf0eb" stroke-opacity="0.75" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 15"/>
+  <path d="M450 330 C400 312 350 302 306 300" fill="none" stroke="#eaf0eb" stroke-opacity="0.75" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 15"/>
+  <path d="M462 592 C408 604 356 608 310 604" fill="none" stroke="#eaf0eb" stroke-opacity="0.75" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 15"/>
+  <path d="M790 610 C840 588 894 564 948 548" fill="none" stroke="#eaf0eb" stroke-opacity="0.75" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 15"/>
+
+  <!-- ===== Phone ===== -->
+  <g transform="rotate(-5 665 425)">
+    <rect x="478" y="100" width="368" height="650" rx="64" fill="#8a70ff" opacity="0.35" filter="url(#roughSm)"/>
+    <rect x="485" y="88" width="340" height="640" rx="54" fill="#eaf0eb" filter="url(#drop)"/>
+    <rect x="502" y="112" width="306" height="592" rx="38" fill="url(#screenGrad)"/>
+    <rect x="620" y="128" width="70" height="18" rx="9" fill="#050a14"/>
+
+    <!-- screen top status shapes -->
+    <circle cx="536" cy="137" r="5" fill="#9ccbbe"/>
+    <rect x="700" y="131" width="34" height="8" rx="4" fill="#9ccbbe" opacity="0.8"/>
+    <rect x="742" y="131" width="16" height="8" rx="4" fill="#9ccbbe" opacity="0.55"/>
+
+    <!-- radar arcs -->
+    <path d="M764 262 a92 92 0 0 1 66 74" fill="none" stroke="#8a70ff" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+    <path d="M792 250 a128 128 0 0 1 88 96" fill="none" stroke="#8a70ff" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+    <path d="M528 268 a92 92 0 0 0 -52 66" fill="none" stroke="#0a766e" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+
+    <!-- shield -->
+    <path d="M655 198 C695 224 737 234 774 238 V 350 C774 438 722 500 655 534 C588 500 536 438 536 350 V 238 C573 234 615 224 655 198 Z" fill="url(#shieldGrad)" stroke="#d9f05a" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M655 226 C688 246 720 254 748 258 V 348 C748 420 706 470 655 499 C604 470 562 420 562 348 V 258 C590 254 622 246 655 226 Z" fill="none" stroke="#eaf0eb" stroke-opacity="0.34" stroke-width="2.5" stroke-dasharray="3 9"/>
+
+    <!-- padlock -->
+    <path d="M627 348 V 325 a28 28 0 0 1 56 0 V 348" fill="none" stroke="#d9f05a" stroke-width="9" stroke-linecap="round"/>
+    <rect x="610" y="342" width="90" height="72" rx="15" fill="#d9f05a"/>
+    <circle cx="655" cy="371" r="9.5" fill="#111a2b"/>
+    <path d="M655 380 V 395" stroke="#111a2b" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- data bars -->
+    <g fill="#9ccbbe" opacity="0.8">
+      <rect x="548" y="634" width="84" height="8" rx="4"/>
+      <rect x="548" y="650" width="54" height="8" rx="4" opacity="0.65"/>
+    </g>
+
+    <!-- fingerprint -->
+    <g fill="none" stroke="#cbc0ff" stroke-width="5" stroke-linecap="round" opacity="0.92">
+      <path d="M606 664 C606 612 630 566 662 566 C694 566 718 612 718 664"/>
+      <path d="M620 668 C620 624 638 590 662 590 C686 590 704 624 704 668"/>
+      <path d="M634 668 C634 636 646 614 662 614 C678 614 690 636 690 668"/>
+      <path d="M648 668 C648 648 654 636 662 636 C670 636 676 648 676 668"/>
+    </g>
+  </g>
+
+  <!-- ===== Left top: USB guard card ===== -->
+  <g transform="rotate(-7 232 290)" filter="url(#drop)">
+    <path d="M150 200 L330 208 L340 390 L158 398 Z" fill="#eaf0eb" filter="url(#roughSm)"/>
+    <rect x="200" y="216" width="104" height="26" rx="8" fill="#d9f05a" opacity="0.95" transform="rotate(-4 252 229)"/>
+    <!-- USB trident -->
+    <g fill="none" stroke="#111a2b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M252 352 V 270"/>
+      <path d="M252 318 C232 314 222 300 220 282"/>
+      <path d="M252 336 C272 332 282 318 284 300"/>
+      <circle cx="252" cy="262" r="5" fill="#111a2b"/>
+      <path d="M244 258 L252 246 L260 258 Z" fill="#111a2b" stroke-width="3"/>
+      <circle cx="218" cy="276" r="7" fill="#0a766e" stroke="none"/>
+      <rect x="277" y="288" width="16" height="16" rx="3" fill="#8a70ff" stroke="none"/>
+    </g>
+    <path d="M214 372 h52" stroke="#111a2b" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- ===== Left bottom: laptop + wifi card ===== -->
+  <g transform="rotate(4 232 606)" filter="url(#drop)">
+    <path d="M132 512 L344 502 L352 694 L140 704 Z" fill="#eaf0eb" filter="url(#roughSm)"/>
+    <g fill="none" stroke="#111a2b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- laptop -->
+      <rect x="196" y="584" width="104" height="68" rx="8"/>
+      <path d="M176 660 h144 l14 18 H162 Z" fill="#111a2b" stroke-width="5"/>
+      <path d="M222 610 h52 M222 626 h34" stroke="#0a766e" stroke-width="7"/>
+    </g>
+    <!-- wifi arcs -->
+    <g fill="none" stroke="#472fb8" stroke-width="7" stroke-linecap="round">
+      <path d="M246 546 a44 44 0 0 1 32 0"/>
+      <path d="M230 524 a74 74 0 0 1 64 0"/>
+      <circle cx="262" cy="566" r="6" fill="#472fb8" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- ===== Right top: AI chip ===== -->
+  <g transform="rotate(7 1072 232)" filter="url(#drop)">
+    <path d="M960 116 C1030 90 1160 108 1226 150 C1252 220 1238 316 1176 356 C1090 384 986 350 944 292 C920 228 924 158 960 116 Z" fill="#d9f05a" filter="url(#roughSm)"/>
+    <rect x="1010" y="170" width="128" height="128" rx="22" fill="#111a2b"/>
+    <g stroke="#111a2b" stroke-width="7" stroke-linecap="round">
+      <path d="M1042 156 V 170 M1074 156 V 170 M1106 156 V 170"/>
+      <path d="M1042 298 V 312 M1074 298 V 312 M1106 298 V 312"/>
+      <path d="M996 202 H 1010 M996 234 H 1010 M996 266 H 1010"/>
+      <path d="M1138 202 H 1152 M1138 234 H 1152 M1138 266 H 1152"/>
+    </g>
+    <rect x="1044" y="204" width="60" height="60" rx="12" fill="#8a70ff"/>
+    <g fill="none" stroke="#eaf0eb" stroke-width="6" stroke-linecap="round">
+      <path d="M1058 234 H 1090"/>
+      <path d="M1074 218 V 250"/>
+    </g>
+    <circle cx="1044" cy="204" r="6" fill="#0a766e"/>
+    <circle cx="1104" cy="264" r="6" fill="#eaf0eb"/>
+    <circle cx="1104" cy="204" r="5" fill="#eaf0eb"/>
+    <circle cx="1044" cy="264" r="5" fill="#eaf0eb"/>
+    <rect x="1004" y="140" width="78" height="20" rx="7" fill="#472fb8" transform="rotate(-5 1043 150)" opacity="0.9"/>
+  </g>
+
+  <!-- ===== Right bottom: network graph ===== -->
+  <g>
+    <g stroke="#eaf0eb" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round">
+      <path d="M1010 536 L1102 486 L1196 536 L1156 650 L1046 642 Z"/>
+      <path d="M1102 486 L1156 650 M1010 536 L1196 536 M1046 642 L1196 536"/>
+    </g>
+    <circle cx="1010" cy="536" r="34" fill="#0a766e"/>
+    <circle cx="1102" cy="486" r="42" fill="#8a70ff"/>
+    <circle cx="1196" cy="536" r="30" fill="#d9f05a"/>
+    <circle cx="1156" cy="650" r="34" fill="#eaf0eb"/>
+    <circle cx="1046" cy="642" r="26" fill="#9ccbbe"/>
+    <!-- lock in violet node -->
+    <g transform="translate(1102 486)" fill="none" stroke="#111a2b" stroke-width="5" stroke-linecap="round">
+      <rect x="-13" y="-5" width="26" height="20" rx="5" fill="#111a2b" stroke="none"/>
+      <path d="M-8 -5 V -11 a8 8 0 0 1 16 0 V -5" stroke="#111a2b"/>
+      <circle cx="0" cy="5" r="3.5" fill="#d9f05a" stroke="none"/>
+    </g>
+    <g transform="translate(1156 650)" fill="none" stroke="#111a2b" stroke-width="5" stroke-linecap="round">
+      <path d="M-14 -10 H 14 M-14 0 H 14 M-14 10 H 4"/>
+    </g>
+    <g transform="translate(1010 536)" fill="none" stroke="#eaf0eb" stroke-width="5" stroke-linecap="round">
+      <path d="M-13 9 a19 19 0 0 1 26 0"/>
+      <path d="M-6 2 a9 9 0 0 1 12 0"/>
+      <circle cx="0" cy="11" r="3.5" fill="#eaf0eb" stroke="none"/>
+    </g>
+    <circle cx="1196" cy="536" r="8" fill="#111a2b"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#d9f05a">
+    <path d="M354 148 l6 18 18 6 -18 6 -6 18 -6 -18 -18 -6 18 -6z"/>
+    <path d="M884 718 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z"/>
+    <path d="M1276 398 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" fill="#cbc0ff"/>
+  </g>
+  <g fill="#cbc0ff">
+    <circle cx="332" cy="468" r="6"/>
+    <circle cx="892" cy="196" r="7"/>
+    <circle cx="1284" cy="700" r="6"/>
+  </g>
+
+  <rect width="1400" height="820" filter="url(#noise)" opacity="0.55" pointer-events="none"/>
+</svg>

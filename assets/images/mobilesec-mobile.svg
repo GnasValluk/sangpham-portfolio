@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <defs>
+    <filter id="rough" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.026" numOctaves="3" seed="6" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="roughSm" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.034 0.048" numOctaves="3" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="drop" x="-40%" y="-30%" width="180%" height="170%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#04100e" flood-opacity="0.45"/>
+    </filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+    </filter>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.2" fill="#eaf0eb" opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <rect width="1000" height="700" fill="#0a766e"/>
+  <rect width="1000" height="700" fill="url(#dots)"/>
+
+  <!-- torn paper shapes -->
+  <path d="M690 -20 C800 30 920 90 1030 190 L1030 720 L760 720 C800 610 780 480 700 400 C640 340 640 220 690 -20 Z" fill="#111a2b" filter="url(#rough)" opacity="0.92"/>
+  <path d="M-20 -20 L230 -20 C250 60 200 130 110 160 C40 180 -10 150 -20 -20 Z" fill="#d9f05a" filter="url(#rough)" opacity="0.95"/>
+  <path d="M-20 560 C60 510 190 540 250 600 C290 640 280 720 220 720 L-20 720 Z" fill="#472fb8" filter="url(#rough)" opacity="0.9"/>
+  <circle cx="770" cy="240" r="188" fill="none" stroke="#eaf0eb" stroke-opacity="0.18" stroke-width="2.5" stroke-dasharray="4 14"/>
+
+  <!-- connectors -->
+  <path d="M330 470 C270 460 222 462 178 482" fill="none" stroke="#eaf0eb" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/>
+  <path d="M642 250 C690 240 726 232 764 232" fill="none" stroke="#eaf0eb" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/>
+  <path d="M650 470 C702 480 746 500 782 532" fill="none" stroke="#eaf0eb" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/>
+
+  <!-- ===== Phone ===== -->
+  <g transform="rotate(5 500 350)">
+    <rect x="386" y="86" width="240" height="546" rx="46" fill="#8a70ff" opacity="0.5" filter="url(#roughSm)"/>
+    <rect x="384" y="74" width="232" height="536" rx="42" fill="#eaf0eb" filter="url(#drop)"/>
+    <rect x="398" y="92" width="204" height="500" rx="30" fill="#111a2b"/>
+    <rect x="466" y="106" width="68" height="16" rx="8" fill="#050a14"/>
+
+    <!-- shield -->
+    <path d="M500 168 C528 186 558 193 585 196 V 282 C585 352 548 400 500 424 C452 400 415 352 415 282 V 196 C442 193 472 186 500 168 Z" fill="#d9f05a" fill-opacity="0.18" stroke="#d9f05a" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- keyhole + lock body integrated -->
+    <rect x="470" y="284" width="60" height="50" rx="11" fill="#d9f05a"/>
+    <path d="M481 284 V 266 a19 19 0 0 1 38 0 V 284" fill="none" stroke="#d9f05a" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="500" cy="305" r="7.5" fill="#111a2b"/>
+    <path d="M500 311 V 322" stroke="#111a2b" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- radar arcs -->
+    <path d="M592 214 a102 102 0 0 1 54 60" fill="none" stroke="#8a70ff" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M412 214 a102 102 0 0 0 -46 54" fill="none" stroke="#cbc0ff" stroke-width="5.5" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- fingerprint -->
+    <g fill="none" stroke="#cbc0ff" stroke-width="5" stroke-linecap="round" opacity="0.95">
+      <path d="M452 548 C452 504 472 466 500 466 C528 466 548 504 548 548"/>
+      <path d="M466 552 C466 516 480 488 500 488 C520 488 534 516 534 552"/>
+      <path d="M480 554 C480 528 488 510 500 510 C512 510 520 528 520 554"/>
+      <path d="M491 554 C491 538 495 530 500 530"/>
+    </g>
+    <g fill="#9ccbbe" opacity="0.85">
+      <rect x="426" y="132" width="44" height="7" rx="3.5"/>
+      <rect x="530" y="132" width="26" height="7" rx="3.5" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- tape -->
+  <rect x="360" y="64" width="94" height="28" rx="4" fill="#d9f05a" opacity="0.92" transform="rotate(-8 407 78)" filter="url(#roughSm)"/>
+
+  <!-- ===== Left: key badge ===== -->
+  <g transform="rotate(-6 138 522)">
+    <circle cx="138" cy="522" r="74" fill="#eaf0eb" filter="url(#drop)"/>
+    <g fill="none" stroke="#111a2b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="116" cy="508" r="20"/>
+      <path d="M131 522 L 176 566"/>
+      <path d="M158 548 L 172 534"/>
+      <path d="M170 560 L 183 547"/>
+    </g>
+    <path d="M176 588 h54" stroke="#d9f05a" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- ===== Right top: code brackets ===== -->
+  <g fill="none" stroke="#d9f05a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="rotate(4 808 216)">
+    <path d="M772 184 L 742 214 L 772 244"/>
+    <path d="M846 184 L 876 214 L 846 244"/>
+    <path d="M826 182 L 794 246" stroke="#cbc0ff" stroke-width="9"/>
+  </g>
+  <circle cx="884" cy="284" r="7" fill="#d9f05a"/>
+
+  <!-- ===== Right bottom: chain / lock ===== -->
+  <g transform="rotate(6 836 548)">
+    <g filter="url(#drop)">
+      <path d="M724 468 C790 438 900 454 954 500 C976 560 958 642 902 680 C828 706 752 678 716 628 C690 576 694 508 724 468 Z" fill="#8a70ff" filter="url(#roughSm)"/>
+      <g fill="none" stroke="#111a2b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="778" y="552" width="48" height="62" rx="14"/>
+      <path d="M828 574 a30 30 0 0 1 44 26 v18"/>
+      <rect x="856" y="598" width="34" height="42" rx="12" fill="#111a2b" fill-opacity="0.15"/>
+      <path d="M790 518 V 498 a26 26 0 0 1 52 0 V 518"/>
+    </g>
+    <circle cx="802" cy="580" r="8" fill="#d9f05a"/>
+    <path d="M802 587 V 600" stroke="#d9f05a" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#d9f05a">
+    <path d="M298 206 l7 19 19 7 -19 7 -7 19 -7 -19 -19 -7 19 -7z"/>
+    <path d="M122 286 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z"/>
+  </g>
+  <g fill="#cbc0ff">
+    <circle cx="332" cy="116" r="6"/>
+    <circle cx="702" cy="640" r="7"/>
+    <circle cx="932" cy="382" r="6"/>
+  </g>
+
+  <rect width="1000" height="700" filter="url(#noise)" opacity="0.5" pointer-events="none"/>
+</svg>

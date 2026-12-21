@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <defs>
+    <filter id="rough" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="3" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="roughSm" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.034 0.048" numOctaves="3" seed="12" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="drop" x="-40%" y="-30%" width="180%" height="170%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#04070d" flood-opacity="0.5"/>
+    </filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+    </filter>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.2" fill="#eaf0eb" opacity="0.15"/>
+    </pattern>
+  </defs>
+
+  <rect width="1000" height="700" fill="#111a2b"/>
+  <rect width="1000" height="700" fill="url(#dots)"/>
+
+  <!-- torn paper -->
+  <path d="M-20 470 C90 430 230 470 320 540 C390 600 410 720 360 720 L-20 720 Z" fill="#472fb8" filter="url(#rough)" opacity="0.92"/>
+  <path d="M720 -20 C830 20 950 80 1020 160 L1020 -20 Z" fill="#d9f05a" filter="url(#rough)" opacity="0.95"/>
+  <path d="M760 520 C840 500 950 540 1020 610 L1020 720 L720 720 C700 650 710 570 760 520 Z" fill="#0a766e" filter="url(#rough)" opacity="0.9"/>
+  <circle cx="646" cy="322" r="252" fill="none" stroke="#eaf0eb" stroke-opacity="0.14" stroke-width="2.5" stroke-dasharray="4 15"/>
+
+  <!-- ===== Left: phone with shield ===== -->
+  <g transform="rotate(-6 258 350)">
+    <rect x="168" y="112" width="200" height="470" rx="42" fill="#8a70ff" opacity="0.45" filter="url(#roughSm)"/>
+    <rect x="160" y="94" width="196" height="468" rx="38" fill="#eaf0eb" filter="url(#drop)"/>
+    <rect x="173" y="110" width="170" height="436" rx="27" fill="#162238"/>
+    <rect x="228" y="122" width="60" height="14" rx="7" fill="#050a14"/>
+    <path d="M258 184 C282 200 308 206 328 209 V 286 C328 344 297 386 258 407 C219 386 188 344 188 286 V 209 C208 206 234 200 258 184 Z" fill="#d9f05a" fill-opacity="0.16" stroke="#d9f05a" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="233" y="290" width="50" height="42" rx="9" fill="#d9f05a"/>
+    <path d="M242 290 V 275 a16 16 0 0 1 32 0 V 290" fill="none" stroke="#d9f05a" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="258" cy="308" r="6.5" fill="#111a2b"/>
+    <path d="M258 314 V 323" stroke="#111a2b" stroke-width="5.5" stroke-linecap="round"/>
+    <g fill="none" stroke="#cbc0ff" stroke-width="4.5" stroke-linecap="round" opacity="0.9">
+      <path d="M222 500 C222 468 238 440 258 440 C278 440 294 468 294 500"/>
+      <path d="M236 504 C236 478 246 458 258 458 C270 458 280 478 280 504"/>
+      <path d="M248 506 C248 488 252 476 258 476"/>
+    </g>
+    <!-- radar arcs from phone -->
+    <g fill="none" stroke="#8a70ff" stroke-width="6" stroke-linecap="round">
+      <path d="M346 236 a92 92 0 0 1 42 60"/>
+      <path d="M352 196 a136 136 0 0 1 68 96" opacity="0.55"/>
+    </g>
+  </g>
+  <rect x="140" y="86" width="86" height="26" rx="4" fill="#d9f05a" opacity="0.92" transform="rotate(-8 183 99)" filter="url(#roughSm)"/>
+
+  <!-- ===== Right: AI network / paper cut brain ===== -->
+  <g transform="rotate(4 660 330)">
+    <g filter="url(#drop)"><path d="M500 172 C640 118 820 160 878 280 C918 388 862 528 730 566 C602 602 470 534 440 410 C418 308 434 208 500 172 Z" fill="#f8faf6" filter="url(#roughSm)"/></g>
+    <!-- chip center -->
+    <rect x="604" y="268" width="116" height="116" rx="22" fill="#111a2b"/>
+    <g stroke="#111a2b" stroke-width="6" stroke-linecap="round">
+      <path d="M632 254 V 268 M662 254 V 268 M692 254 V 268"/>
+      <path d="M632 384 V 398 M662 384 V 398 M692 384 V 398"/>
+      <path d="M590 298 H 604 M590 326 H 604 M590 354 H 604"/>
+      <path d="M720 298 H 734 M720 326 H 734 M720 354 H 734"/>
+    </g>
+    <rect x="632" y="296" width="60" height="60" rx="12" fill="#8a70ff"/>
+    <g fill="none" stroke="#d9f05a" stroke-width="6" stroke-linecap="round">
+      <path d="M648 326 H 676 M662 312 V 340"/>
+    </g>
+    <circle cx="662" cy="326" r="5" fill="#111a2b"/>
+    <!-- circuit spokes to nodes -->
+    <g fill="none" stroke="#111a2b" stroke-width="5" stroke-linecap="round">
+      <path d="M604 292 L 548 252 L 508 260"/>
+      <path d="M604 354 L 540 400 L 500 400"/>
+      <path d="M720 300 L 774 260 L 810 268"/>
+      <path d="M720 356 L 780 402 L 816 402"/>
+      <path d="M662 268 V 218"/>
+      <path d="M662 384 V 434"/>
+    </g>
+    <!-- nodes -->
+    <circle cx="500" cy="256" r="26" fill="#8a70ff"/>
+    <circle cx="494" cy="400" r="24" fill="#0a766e"/>
+    <circle cx="814" cy="266" r="24" fill="#d9f05a"/>
+    <circle cx="820" cy="404" r="26" fill="#472fb8"/>
+    <circle cx="662" cy="208" r="22" fill="#9ccbbe"/>
+    <circle cx="662" cy="444" r="20" fill="#d9f05a"/>
+    <g fill="#111a2b">
+      <circle cx="500" cy="256" r="7"/>
+      <circle cx="494" cy="400" r="6" fill="#eaf0eb"/>
+      <circle cx="814" cy="266" r="6"/>
+      <circle cx="820" cy="404" r="7" fill="#eaf0eb"/>
+      <circle cx="662" cy="208" r="6"/>
+      <circle cx="662" cy="444" r="5"/>
+    </g>
+    <!-- tiny dots ringing -->
+    <g fill="#111a2b" opacity="0.28">
+      <circle cx="538" cy="322" r="7"/>
+      <circle cx="782" cy="326" r="7"/>
+      <circle cx="556" cy="490" r="6"/>
+      <circle cx="742" cy="172" r="6"/>
+    </g>
+  </g>
+  <path d="M508 70 L 600 92 L 578 140 L 486 118 Z" fill="#d9f05a" opacity="0.92" transform="rotate(6 543 105)" filter="url(#roughSm)"/>
+
+  <!-- connection: AI -> phone shield -->
+  <g fill="none" stroke="#d9f05a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M430 300 C398 300 372 312 350 330"/>
+    <path d="M350 330 l 16 -2 M350 330 l 3 -16"/>
+  </g>
+  <path d="M440 430 C404 436 372 448 348 468" fill="none" stroke="#cbc0ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/>
+
+  <!-- eye / radar motif bottom left -->
+  <g transform="translate(148 566)" fill="none" stroke="#eaf0eb" stroke-width="5" stroke-linecap="round">
+    <path d="M-56 0 C -32 -26 32 -26 56 0 C 32 26 -32 26 -56 0 Z"/>
+    <circle cx="0" cy="0" r="15" fill="#d9f05a" stroke="none"/>
+    <circle cx="0" cy="0" r="6" fill="#111a2b" stroke="none"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#d9f05a">
+    <path d="M410 130 l6 17 17 6 -17 6 -6 17 -6 -17 -17 -6 17 -6z"/>
+    <path d="M924 486 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z"/>
+  </g>
+  <g fill="#cbc0ff">
+    <circle cx="368" cy="580" r="6"/>
+    <circle cx="912" cy="170" r="6"/>
+    <circle cx="118" cy="156" r="6"/>
+  </g>
+
+  <rect width="1000" height="700" filter="url(#noise)" opacity="0.5" pointer-events="none"/>
+</svg>

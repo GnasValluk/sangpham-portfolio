@@ -660,15 +660,32 @@
   margin: 0;
 }
 
-.award__media img {
+.award__shots {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.8vw, 20px);
+}
+
+.award__shots img {
   display: block;
-  width: 100%;
   height: auto;
-  aspect-ratio: 1440 / 1018;
   object-fit: contain;
-  background: #fff;
   box-shadow: 0 20px 34px -22px rgba(17, 26, 43, 0.55), 0 0 0 1px rgba(17, 26, 43, 0.12);
+}
+
+.award__front {
+  width: 100%;
+  aspect-ratio: 1440 / 1018;
+  background: #fff;
   transform: rotate(-1.2deg);
+}
+
+.award__back {
+  width: 78%;
+  margin-left: auto;
+  aspect-ratio: 1446 / 998;
+  background: #1f5fa8;
+  transform: rotate(1.5deg);
 }
 
 .award__media figcaption {
@@ -926,6 +943,10 @@
 
   .voice {
     padding: 30px 22px 24px;
+  }
+
+  .award__back {
+    width: 88%;
   }
 }
 

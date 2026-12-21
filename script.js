@@ -43,10 +43,16 @@
       ],
       certificate: {
         src: './assets/images/certificate-qrgate.webp',
-        alt: 'Giấy chứng nhận sáng kiến ghi tên Trung sỹ Phạm Duy Sang là đồng tác giả sáng kiến: Hệ thống quản lý ra vào doanh trại bằng mã QR, ngày 22/10/2026; thông tin đơn vị, mộc đỏ và người ký đã được làm nhoè',
+        alt: 'Mặt trước giấy chứng nhận sáng kiến ghi tên Trung sỹ Phạm Duy Sang là đồng tác giả sáng kiến: Hệ thống quản lý ra vào doanh trại bằng mã QR, ngày 22/10/2026; thông tin đơn vị, mộc đỏ và người ký đã được làm nhoè',
         width: 1440,
         height: 1018,
-        caption: 'Giấy chứng nhận sáng kiến (22/10/2026) — ảnh đã làm nhoè thông tin đơn vị, mộc đỏ và người ký.'
+        back: {
+          src: './assets/images/certificate-qrgate-cover.webp',
+          alt: 'Mặt sau (bìa) màu xanh của giấy chứng nhận sáng kiến, có tiêu đề CHỨNG NHẬN SÁNG KIẾN; thông tin đơn vị đã được làm nhoè',
+          width: 1446,
+          height: 998
+        },
+        caption: 'Giấy chứng nhận sáng kiến (22/10/2026) — mặt trước &amp; mặt sau, đã làm nhoè thông tin đơn vị, mộc đỏ và người ký.'
       },
       sub: './assets/images/project-qrgate-detail.webp',
       subAlt: 'Quốc huy Việt Nam trên nền đỏ với hoạ tiết mã QR',
@@ -233,10 +239,18 @@
       )
       .join('');
     const ctaNote = project.cta || 'Xem sản phẩm trực tiếp, hoặc nhắn cho tôi để nghe thêm “hậu trường”!';
+    const certBack = project.certificate && project.certificate.back
+      ? `
+        <div class="pd__cert-back">
+          <img src="${project.certificate.back.src}" alt="${project.certificate.back.alt}" width="${project.certificate.back.width || 1446}" height="${project.certificate.back.height || 998}" loading="lazy" decoding="async">
+        </div>`
+      : '';
     const certificate = project.certificate
       ? `
       <figure class="pd__cert">
-        <img src="${project.certificate.src}" alt="${project.certificate.alt}" width="${project.certificate.width || 1440}" height="${project.certificate.height || 1018}" loading="lazy" decoding="async">
+        <div class="pd__cert-front">
+          <img src="${project.certificate.src}" alt="${project.certificate.alt}" width="${project.certificate.width || 1440}" height="${project.certificate.height || 1018}" loading="lazy" decoding="async">
+        </div>${certBack}
         <figcaption>${project.certificate.caption}</figcaption>
       </figure>`
       : '';
